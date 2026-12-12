@@ -25,9 +25,10 @@ Working notes for submitting at https://claude.ai/directory/manage (Submit new >
 
 - Name: WorkHunt
 - Short description: Tailor resumes to job postings and track your job applications with WorkHunt.
-- Long description: Tailor your resume to any job posting, write a matching cover letter and interview prep, and track every application through your pipeline, without leaving Claude. Four skills cover the parts of a job search you repeat: tailoring to a posting, reviewing your pipeline, preparing for interviews and logging what happened.
+- Long description: Tailor your resume to any job posting, write a matching cover letter and interview prep, and track every application through your pipeline, without leaving Claude. Five skills get you set up and cover the parts of a job search you repeat: tailoring to a posting, reviewing your pipeline, preparing for interviews and logging what happened.
 - Category: Productivity
 - Example prompts:
+  - "Use WorkHunt to get me set up"
   - "Tailor my resume to this job: [paste the posting]"
   - "How's my job hunt going?"
   - "Prep me for my Northwind interview"
@@ -64,7 +65,7 @@ These statements were checked against https://workhunt.ai/privacy/ (last updated
 Provide through the form, never in this repository:
 
 - An account with a baseline resume, at least five applications across stages (one with a tailored session), an active WorkHunt pass and enough daily allowance for several tailoring runs.
-- Steps: install the plugin, sign in to the WorkHunt connector, then try the four example prompts above.
+- Steps: install the plugin, sign in to the WorkHunt connector, then try the five example prompts above.
 
 ## After listing
 

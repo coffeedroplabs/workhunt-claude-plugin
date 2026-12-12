@@ -6,7 +6,7 @@ Install steps, skills, privacy and support are in the [plugin README](plugins/wo
 
 ## Repository layout
 
-- `plugins/workhunt/` is the plugin: its manifest, the WorkHunt connector entry, four skills and the icon. It is the folder the Claude plugin directory scans, and the release zip is built from it. Its `evals/` folder lives there because `claude plugin eval` only reads cases inside the plugin, but the zip leaves it out.
+- `plugins/workhunt/` is the plugin: its manifest, the WorkHunt connector entry, five skills and the icon. It is the folder the Claude plugin directory scans, and the release zip is built from it. Its `evals/` folder lives there because `claude plugin eval` only reads cases inside the plugin, but the zip leaves it out.
 - `.claude-plugin/marketplace.json` lists the plugin, so `/plugin marketplace add coffeedroplabs/workhunt-claude-plugin` finds it.
 - `scripts/`, `.github/` and `docs/` are development tooling and submission notes. They sit outside the plugin folder so the directory does not hold the plugin for reviewing them.
 
