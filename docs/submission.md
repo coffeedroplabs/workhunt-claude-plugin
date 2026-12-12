@@ -4,12 +4,14 @@ Working notes for submitting at https://claude.ai/directory/manage (Submit new >
 
 ## Before submitting
 
+- [x] No plugin file holds commands or web addresses the directory policy refuses: v1.2.0 was refused for the install commands in the plugin README and the links in the eval mocks. From 1.3.1 the evals live in `evals/` at the root and the install commands in the root README; `scripts/check-plugin.sh` guards both.
+
 - [x] The repository is public.
 - [x] `main` has the `Validate` workflow passing.
 - [x] `workhunt--v<version>` is tagged and the GitHub release has `workhunt-plugin.zip`.
 - [ ] The WorkHunt connector (the MCP server at `https://api.workhunt.ai/mcp`) is submitted or listed as a connector.
 - [ ] Tool descriptions on the server contain no instructions aimed at Claude. `tailor_resume` and `get_resume` used to; the fix is on `resumae-api` `main` and was deployed to production (Fly v488) on 2026-11-11. Tick this once a signed-in `tools/list` shows the new wording. The skills carry the guidance instead.
-- [ ] `plugins/workhunt/evals/mocks/workhunt/_tools.json` matches the live connector's tools (names, descriptions and input fields). It holds the corrected `tailor_resume` and `get_resume` descriptions, so tick it together with the item above.
+- [ ] `evals/mocks/workhunt/_tools.json` matches the live connector's tools (names, descriptions and input fields). It holds the corrected `tailor_resume` and `get_resume` descriptions, so tick it together with the item above.
 - [ ] A reviewer test account exists (see below).
 - [x] Privacy, terms, contact and setup URLs in `plugins/workhunt/.claude-plugin/plugin.json` load without signing in.
 - [x] The MCP endpoint answers unauthenticated requests with 401 and OAuth metadata (PKCE S256, dynamic client registration, refresh tokens).

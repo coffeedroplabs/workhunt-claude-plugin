@@ -5,6 +5,7 @@ set -euo pipefail
 
 fail=0
 plugin=plugins/workhunt
+evals=evals
 err() { echo "ERROR: $*" >&2; fail=1; }
 
 # Every JSON file parses.
@@ -13,7 +14,7 @@ while IFS= read -r f; do
 done < <(git ls-files '*.json')
 
 # Every tool mock body is valid JSON once its frontmatter is removed.
-for f in "$plugin"/evals/mocks/*/*.md "$plugin"/evals/*/mocks/*/*.md; do
+for f in "$evals"/mocks/*/*.md "$evals"/*/mocks/*/*.md; do
   [ -e "$f" ] || continue
   python3 - "$f" <<'PY' || err "$f: mock body is not valid JSON"
 import json, re, sys
@@ -28,9 +29,9 @@ PY
 done
 
 # Every tool the live server lists has a mock, and every mock names a real tool.
-python3 - "$plugin" <<'PY' || fail=1
+python3 - "$evals" <<'PY' || fail=1
 import json, pathlib, sys
-mock_dir = pathlib.Path(sys.argv[1], "evals/mocks/workhunt")
+mock_dir = pathlib.Path(sys.argv[1], "mocks/workhunt")
 tools = {t["name"] for t in json.load(open(mock_dir / "_tools.json"))["tools"]}
 mocks = {p.stem for p in mock_dir.glob("*.md")}
 bad = False
@@ -42,10 +43,10 @@ sys.exit(1 if bad else 0)
 PY
 
 # Every tool has a title and a read-only or destructive hint (connector review).
-python3 - "$plugin" <<'PY' || fail=1
+python3 - "$evals" <<'PY' || fail=1
 import json, sys
 bad = False
-for t in json.load(open(sys.argv[1] + "/evals/mocks/workhunt/_tools.json"))["tools"]:
+for t in json.load(open(sys.argv[1] + "/mocks/workhunt/_tools.json"))["tools"]:
     a = t.get("annotations") or {}
     if not (t.get("title") or a.get("title")):
         print(f"ERROR: tool {t['name']} has no title", file=sys.stderr); bad = True
@@ -98,6 +99,11 @@ done < <(git ls-files)
 [ "$(git ls-files | wc -l)" -gt 512 ] && err "more than 512 files"
 [ -f "$plugin/LICENSE" ] || err "$plugin/LICENSE is missing"
 [ "$(wc -w < "$plugin/README.md")" -ge 40 ] || err "$plugin/README.md is under 40 words"
+
+# The directory refuses plugin files with commands or web addresses, so eval cases
+# and mocks stay outside the plugin folder and the plugin README has no commands.
+git ls-files -- "$plugin/evals" | grep -q . && err "$plugin/evals is tracked; eval cases live in $evals/"
+grep -q '^```' "$plugin/README.md" && err "$plugin/README.md has a code block; install commands go in the root README"
 
 # The directory scans only the plugin folder, so the scripts that hold a submission
 # for manual review must stay outside it.

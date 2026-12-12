@@ -2,6 +2,12 @@
 
 All notable changes to the WorkHunt plugin for Claude are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses [semantic versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-12
+
+### Changed
+
+- Directory policy: the plugin folder no longer holds files with commands or web addresses that the Claude plugin directory refuses. The eval cases and tool mocks moved from `plugins/workhunt/evals/` to `evals/` at the repository root (`scripts/run-evals.sh` copies them in for a run), and the install commands moved from the plugin README to the repository README.
+
 ## [1.3.0] - 2026-12-11
 
 ### Added
