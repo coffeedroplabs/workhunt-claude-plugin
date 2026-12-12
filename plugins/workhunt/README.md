@@ -10,27 +10,7 @@ Tailor your resume to any job posting, write a matching cover letter and intervi
 
 ## Install
 
-### Claude Code
-
-```
-/plugin marketplace add coffeedroplabs/workhunt-claude-plugin
-/plugin install workhunt@workhunt
-```
-
-Or from a shell:
-
-```
-claude plugin marketplace add coffeedroplabs/workhunt-claude-plugin
-claude plugin install workhunt@workhunt
-```
-
-Then run `/mcp`, select workhunt and sign in. You sign in and approve on WorkHunt's own page; Claude never sees your password.
-
-### claude.ai and Claude Cowork
-
-Download `workhunt-plugin.zip` from the [latest release](https://github.com/coffeedroplabs/workhunt-claude-plugin/releases/latest), then in Claude open Customize > Plugins and upload it. Open the WorkHunt connector and sign in when asked.
-
-The plugin will also be in the Claude plugin directory once it is listed there.
+Add the WorkHunt plugin from the Claude plugin directory, or follow the install steps for Claude Code, claude.ai and Claude Cowork in the repository README. After installing, open the WorkHunt connector and sign in. You sign in and approve on WorkHunt's own page; Claude never sees your password.
 
 If you already added the WorkHunt connector directly, you do not need both; the plugin adds the skills on top of the same connector.
 
@@ -80,7 +60,7 @@ Nothing can be deleted through Claude; deleting and editing resume content happe
 
 ## What the plugin sends and where
 
-The plugin is five instruction files (skills) and one connector entry. It runs no code on your machine: there are no hooks, no commands and no telemetry, and it stores no credentials. The `evals/` folder next to this README holds test cases for development; Claude never loads or runs them.
+The plugin is five instruction files (skills) and one connector entry. It runs no code on your machine: there are no hooks, no commands and no telemetry, and it stores no credentials.
 
 - To WorkHunt (`https://api.workhunt.ai/mcp`), only when Claude calls a tool: the job posting text or link you ask it to tailor to, and the application details you ask it to log (company, role, status, dates, notes). WorkHunt returns your resumes, cover letters, interview prep and applications to Claude so it can answer you. WorkHunt stores what those requests create in your account and writes tailored content with its AI provider, as its privacy policy describes; that provider neither keeps your content nor trains on it.
 - Sign-in is OAuth on WorkHunt's own page. Claude holds an access token for your account; the plugin never sees your password.

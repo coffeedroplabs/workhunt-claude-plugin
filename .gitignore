@@ -1,3 +1,5 @@
-plugins/workhunt/evals/results/
+# Eval cases are copied here only for a run (scripts/run-evals.sh).
+plugins/workhunt/evals/
+evals/results/
 .DS_Store
 *.zip
