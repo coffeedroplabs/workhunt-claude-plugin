@@ -2,6 +2,18 @@
 
 All notable changes to the WorkHunt plugin for Claude are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses [semantic versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-11
+
+### Added
+
+- `start` skill: gets a new user set up. It checks the account with `get_account_status`, saves the user's pasted or attached resume as the baseline with `create_baseline_resume` when there is none, says how many AI tailoring sessions are left today, and asks for a job to tailor to.
+- Eval cases for `start`: a new user, a new user who pastes a resume, a user who already has a baseline, and a request it should not pick up.
+
+### Changed
+
+- The README's first run and requirements start from the `start` skill instead of asking for a baseline resume up front.
+- The eval mocks hold the connector's current tools: `create_baseline_resume` also takes an attached file (`resumeFile`), `get_account_status` no longer returns pass prices, and cover letters return `notInResume`.
+
 ## [1.2.0] - 2026-11-25
 
 ### Changed
