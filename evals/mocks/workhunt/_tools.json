@@ -928,7 +928,7 @@
     {
       "name": "generate_interview_prep",
       "title": "Generate interview prep",
-      "description": "Generates interview preparation for a job tailored with tailor_resume (needs a WorkHunt pass; get_account_status says whether the user has one): likely interview questions, a company brief and recruiter-screen scripts by default. Only missing sections are generated; sections that already exist are returned as they are (the user can regenerate them in WorkHunt). If pending is non-empty, call again with sections set to pending to generate the rest. In a new chat, find the sessionId with list_tailoring_sessions.",
+      "description": "Generates missing interview preparation for a tailored job. The free plan returns a three-question preview and a voice mock link, subject to daily limits; a pass can generate requested sections. Pending lists unfinished sections.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -972,6 +972,12 @@
           "openUrl": {
             "type": "string"
           },
+          "isPreview": {
+            "type": "boolean"
+          },
+          "lockedQuestionCount": {
+            "type": "integer"
+          },
           "pending": {
             "type": "array",
             "items": {
@@ -1009,7 +1015,7 @@
     {
       "name": "get_interview_prep",
       "title": "Get interview prep",
-      "description": "Gets the interview preparation already generated for a tailoring session (needs a WorkHunt pass). In a new chat, find the sessionId with list_tailoring_sessions.",
+      "description": "Reads saved interview prep for one tailoring session without generating it. A free account may return a three-question preview with a voice mock link; a pass can return full prep.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1038,6 +1044,12 @@
           "resumeCoaching": true,
           "openUrl": {
             "type": "string"
+          },
+          "isPreview": {
+            "type": "boolean"
+          },
+          "lockedQuestionCount": {
+            "type": "integer"
           },
           "pending": {
             "type": "array",

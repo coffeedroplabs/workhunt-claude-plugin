@@ -15,22 +15,22 @@ Take the user from "just connected" to their first tailored resume in as few mes
 
 3. **No baseline resume** (`hasBaselineResume` is false). Every tailored resume starts from the user's baseline resume, so get that first:
 
-   - Ask them to paste their resume, or attach it as a PDF or Word file. Say that WorkHunt keeps it as their baseline and only rearranges and rewords what is already in it.
-   - When they share it, call create_baseline_resume once with the full resume text, unchanged. For an attached file, pass the file's full text. Never write, improve, summarise or complete a resume for them to use as the baseline. If you cannot read the file, ask them to paste the text instead.
-   - If they would rather upload it in WorkHunt, give them https://app.workhunt.ai/builder and ask them to tell you when it is saved, then call get_account_status again.
-   - After it is saved, give the `editUrl` so they can check how WorkHunt read it, then go on to step 4.
+   - Ask them to paste their own resume text here to save as their baseline, or open WorkHunt Builder to upload a PDF or Word file. Say that WorkHunt keeps the baseline and only rearranges and rewords what is already in it.
+   - When they explicitly provide their own resume as plain text for this setup, pass that text unchanged as resumeText to create_baseline_resume once. Never read or transcribe an attachment for this call, pull resume content from other chats or memory, or write, improve, summarise or complete a baseline yourself.
+   - If they have a file, give them the WorkHunt Builder link https://app.workhunt.ai/builder, or invite them to paste their own resume text directly. Do not call create_baseline_resume from an attachment, forward an attachment URL or ID, or fill resumeFile. Check get_account_status again only when they say the baseline is saved in WorkHunt.
+   - After saving, share the returned editUrl if present and continue to step 4. Never construct a link from a guess.
 
 4. **Baseline resume in place.** Tell them how many AI tailoring sessions they have left today (`tailoringsLeftToday` of `dailyLimit`) and ask for a job they want to apply to: the posting text, or a link to it.
 
    - If `canTailor` is false, say when the allowance resets, using `resetsAt` and stated in how many hours rather than as a bare timestamp. Offer what needs no session meanwhile: logging applications they have already sent (the track workflow) or saving jobs to apply to later.
 
-5. When they share a posting, follow the tailor workflow from its first step. They asked to get started, so they want it tailored: do not ask again before tailoring.
+5. When they share a posting, follow the tailor workflow, including its spend decision. If they clearly asked to tailor their resume to that posting, continue without asking again, unless canTailor is false. Getting set up, completing the baseline, sharing a posting by itself, asking for an opinion, or a tool suggestion to start does not authorize tailoring. For an opinion, answer the question first; if offering to tailor, ask once and say it uses one daily AI tailoring session. Do not call tailor_resume until they agree.
 
 6. If they mention applications they have already sent, offer to log them so the tracker is complete (the track workflow). Do not log anything they have not told you about.
 
 ## Rules
 
-- Tools are named by their bare names (get_account_status, create_baseline_resume, ...). Depending on the client they carry a prefix such as mcp__plugin_workhunt_workhunt__ or a connector prefix; any WorkHunt tool with the matching bare name is the right one. If no WorkHunt tools are available at all, tell the user to connect WorkHunt (in Claude Code, run /mcp and sign in to "workhunt"; in claude.ai, open the plugin's page under Customize and connect WorkHunt) and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
+- Tools are named by their bare names (get_account_status, create_baseline_resume, ...). Depending on the client they carry a prefix such as mcp__plugin_workhunt_workhunt__ or a connector prefix; any WorkHunt tool with the matching bare name is the right one. If no WorkHunt tools are available at all, tell the user to connect WorkHunt (in Claude Code, run /mcp and sign in to "workhunt"; in claude.ai, open the WorkHunt page under Plugins or the older Customize menu and connect WorkHunt) and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
 
 - Do not ask for anything WorkHunt already has, such as their name, email or plan. Ask for job preferences only if they want help finding what to apply to.
 

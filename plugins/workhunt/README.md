@@ -1,18 +1,18 @@
 # WorkHunt for Claude
 
-Tailor your resume to any job posting, write a matching cover letter and interview prep, and track every application, right inside Claude. The plugin bundles the WorkHunt connector, a remote MCP server at https://api.workhunt.ai/mcp, with five guided skills: getting you set up, then the parts of a job search you repeat: tailoring to a posting, reviewing your pipeline, preparing for interviews and logging what happened.
+Tailor your resume to a job posting, write a matching cover letter, prepare for an interview for a tailored role, and review or update your WorkHunt pipeline in Claude. The plugin bundles the WorkHunt connector, a remote MCP server at https://api.workhunt.ai/mcp, with five guided skills: getting you set up, then the parts of a job search you repeat: tailoring to a posting, reviewing your pipeline, preparing for interviews and logging what happened.
 
 ## What you need
 
-- A WorkHunt account, free to start at https://workhunt.ai. Tailoring starts from your baseline resume: say "Use WorkHunt to get me set up" and paste or attach your resume, or upload one at https://app.workhunt.ai/builder.
-- Interview prep needs a WorkHunt pass. AI tailoring uses your plan's daily allowance, the same as in the web app.
+- A WorkHunt account, free to start at https://workhunt.ai. Tailoring starts from your baseline resume: say "Use WorkHunt to get me set up" and explicitly paste your own resume text, or upload the file directly in WorkHunt Builder at https://app.workhunt.ai/builder.
+- Full interview prep requires eligible WorkHunt access. On the free plan, a new preview may use a daily slot. It contains three questions and a link to a voice mock interview, not full prep. AI tailoring uses your plan's daily allowance.
 - Claude Code, Claude Cowork, or a claude.ai account where plugins and connectors are available.
 
 ## Install
 
-Add the WorkHunt plugin from the Claude plugin directory, or follow the install steps for Claude Code, claude.ai and Claude Cowork in the repository README. After installing, open the WorkHunt connector and sign in. You sign in and approve on WorkHunt's own page; Claude never sees your password.
+Open Plugins in Claude, or Customize then Plugins in workspaces with the older navigation. Use the repository README to add the WorkHunt marketplace or upload the release ZIP. Public directory availability is separate; if the WorkHunt listing is available for your account, you can add it there. After installing, open the WorkHunt connector and sign in. You sign in and approve on WorkHunt's own page; Claude never sees your password.
 
-If you already added the WorkHunt connector directly, you do not need both; the plugin adds the skills on top of the same connector.
+If you already added the WorkHunt connector directly, you do not need to connect twice. To revoke access, disconnect WorkHunt separately in Claude. Removing the plugin alone does not disconnect the connector.
 
 ## Skills
 
@@ -23,17 +23,17 @@ Each skill is a short set of instructions that tells Claude which WorkHunt tools
 | start | `/workhunt:start` | Checks your account, saves your resume as your baseline if you have none, then asks for a job to tailor to. | "Use WorkHunt to get me set up" |
 | tailor | `/workhunt:tailor` | Tailors your baseline resume to a posting (pasted text, or a link WorkHunt reads for you), then offers a cover letter and tracking. | "Tailor my resume to this job: [paste the posting]" |
 | pipeline | `/workhunt:pipeline` | Reviews your applications by stage, flags upcoming and overdue next steps and applications that have gone quiet, and suggests moves. Changes nothing until you confirm. | "How's my job hunt going?" |
-| prep | `/workhunt:prep` | Finds the tailored session for an application, generates interview prep (questions, company brief, recruiter scripts) and can run a short mock interview. | "Prep me for my Northwind interview" |
+| prep | `/workhunt:prep` | Opens saved interview prep for the matching tailored session, generates missing sections on request and can run a short mock interview. | "Prep me for my Northwind interview" |
 | track | `/workhunt:track` | Logs a new application, a status change, an interview date or a note from a plain-language message. | "Applied to Contoso for Software Engineer today, phone screen next Tuesday" |
 
-Claude also picks the right skill on its own when you describe what you want; the slash commands are shortcuts.
+You can ask in plain language on every supported surface. The slash commands are shortcuts in Claude Code.
 
 ## A first run
 
-1. You say "Use WorkHunt to get me set up". Claude checks your account and, if WorkHunt has no resume for you yet, asks you to paste or attach yours and saves it as your baseline.
-2. You paste a posting and ask for a tailored resume. Claude tailors it in WorkHunt and gives you a link to review every change. The resume takes a few seconds to write; ask Claude afterwards and it will tell you what it emphasised for the role.
+1. You say "Use WorkHunt to get me set up". Claude checks your account and, if WorkHunt has no resume for you yet, asks you to paste your own text to save it as the baseline or points you to WorkHunt Builder for a file upload.
+2. You paste a posting and ask for a tailored resume. Claude tailors it in WorkHunt and gives you a link to review every change. If it is still being written, open that same link to check progress.
 3. You ask for a cover letter. Claude generates it, shows the body and links to it in WorkHunt.
-4. You say you applied today. Claude checks the tracker, adds the application as applied and links the tailored resume to it.
+4. You say you applied today. Claude checks the tracker and records the existing or new application as applied. That stage records what happened, not a submitted file.
 5. A week later you ask how the job hunt is going. Claude runs the pipeline review and suggests the follow-ups worth doing this week.
 
 ## Tools
@@ -47,28 +47,28 @@ The connector gives Claude these tools:
 - `list_applications`, `get_application`, `add_application`, `update_application_status`, `add_application_note`
 - `get_account_status`
 
-Nothing can be deleted through Claude; deleting and editing resume content happen in the WorkHunt app. Tailoring and interview prep spend your AI allowance, and Claude asks before tailoring unless you asked for it directly.
+Nothing can be deleted through Claude; deleting and editing resume content happen in the WorkHunt app. New tailoring uses one daily AI tailoring session. If WorkHunt returns an existing result, it is not a new draft. Reading saved prep starts no generation. Creating prep requires a separate request and depends on what WorkHunt reports for your account; a limited preview does not include the full sections. Claude asks before starting work unless you asked for it directly.
 
 ## Troubleshooting
 
 - No WorkHunt tools available: run `/mcp` in Claude Code and sign in to workhunt, or follow the setup guide at https://workhunt.ai/claude/.
-- A job link will not load: some sites (LinkedIn and SEEK among them) block other apps from reading their pages. Paste the posting text instead; nothing is spent on a link that could not be read.
+- A job link will not load: some sites (LinkedIn and SEEK among them) block other apps from reading their pages. If WorkHunt confirms it could not import the page and no session was used, paste the posting text instead. If the outcome is unclear, check your saved sessions before trying again.
 - "Set a baseline resume first": open https://app.workhunt.ai/builder, upload or build a resume and mark it as baseline.
-- Hitting a daily limit: AI tailoring uses the same daily allowance as the web app, so try again tomorrow or use the app.
-- Prep asks for a WorkHunt pass: interview prep is part of the pass, and the message links to where you can get one.
+- Hitting a daily limit: The web app and Claude share one allowance. Ask for your balance and reset time.
+- Limited prep: full prep depends on eligibility. A preview is not a complete interview pack.
 - Commands not showing: restart Claude Code after installing, then run `/plugin` to confirm the plugin is enabled.
 
 ## What the plugin sends and where
 
 The plugin is five instruction files (skills) and one connector entry. It runs no code on your machine: there are no hooks, no commands and no telemetry, and it stores no credentials.
 
-- To WorkHunt (`https://api.workhunt.ai/mcp`), only when Claude calls a tool: the job posting text or link you ask it to tailor to, and the application details you ask it to log (company, role, status, dates, notes). WorkHunt returns your resumes, cover letters, interview prep and applications to Claude so it can answer you. WorkHunt stores what those requests create in your account and writes tailored content with its AI provider, as its privacy policy describes; that provider neither keeps your content nor trains on it.
+- To WorkHunt (`https://api.workhunt.ai/mcp`), only when Claude calls a tool: the resume text you explicitly provide for a baseline, the job posting text or link you ask it to tailor to, and the application details you ask it to log (company, role, status, dates, notes). WorkHunt returns your resumes, cover letters, interview prep and applications to Claude so it can answer you. WorkHunt stores what those requests create in your account. Its privacy policy describes how it handles data, including AI processing and retention.
 - Sign-in is OAuth on WorkHunt's own page. Claude holds an access token for your account; the plugin never sees your password.
 - If you give the tailor skill a job posting link, Claude passes it to WorkHunt, which reads the page from its own servers and keeps the link with the posting. The plugin contacts no other host.
 
 ## Privacy and support
 
-- Privacy policy: https://workhunt.ai/privacy/ (see the section "ChatGPT & Claude"). We never sell your data and your resume is never used to train AI models. Data is stored in Sydney, Australia.
+- Privacy policy: https://workhunt.ai/privacy/ (see Browser extension and connected AI assistants, Personal data retention, and International transfers).
 - Terms: https://workhunt.ai/terms/
 - Support: https://workhunt.ai/contact/ or support@workhunt.ai
 - Setup guide: https://workhunt.ai/claude/
