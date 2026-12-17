@@ -1,6 +1,6 @@
 {
   "name": "workhunt",
-  "description": "The official WorkHunt plugin for Claude: resume tailoring and job application tracking.",
+  "description": "WorkHunt's maintained Claude plugin marketplace for resume tailoring, interview prep and job application tracking.",
   "owner": {
     "name": "WorkHunt",
     "email": "support@workhunt.ai"

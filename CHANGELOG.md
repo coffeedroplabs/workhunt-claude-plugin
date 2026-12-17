@@ -2,6 +2,16 @@
 
 All notable changes to the WorkHunt plugin for Claude are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses [semantic versioning](https://semver.org/).
 
+## [1.3.2] - 2026-12-16
+
+### Fixed
+
+- Getting set up or asking for an opinion on a job no longer starts an AI tailoring session. Direct tailoring requests still continue without a second confirmation.
+- Opening existing interview prep shows saved sections without generating missing sections. Generating missing prep is a separate, explicit request for the same role.
+- Setup keeps explicitly pasted resume text and sends PDF or Word uploads to WorkHunt Builder, rather than reading or transcribing Claude attachments.
+- Lookups and uncertain outcomes no longer prompt a second tailoring call. An application stage is not evidence that a specific file was sent.
+- Updated guidance for the new Plugins page, marketplace installs, manual ZIP updates and Anthropic's separate connector and bundle reviews.
+
 ## [1.3.1] - 2026-12-12
 
 ### Changed

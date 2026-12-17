@@ -1,60 +1,44 @@
 # WorkHunt for Claude
 
-Tailor your resume to any job posting, write a matching cover letter and interview prep, and track every application, right inside Claude.
-
-Skills, privacy and support are in the [plugin README](plugins/workhunt/README.md).
+Tailor your resume to a job posting, request a matching cover letter or prepare for an interview for a tailored role, and review or update your WorkHunt application pipeline. See the [plugin README](plugins/workhunt/README.md) for skills, privacy and support.
 
 ## Install
 
-### Claude Code
+### Claude on the web, Claude Desktop and Cowork
+
+1. Open [Plugins](https://claude.ai/plugins). Some workspaces still show **Customize → Plugins** during the [rollout](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page).
+2. Choose **Add → Add marketplace → Add from a repository**, enter `coffeedroplabs/workhunt-claude-plugin`, then add WorkHunt. Alternatively, download `workhunt-plugin.zip` from the [GitHub releases](https://github.com/coffeedroplabs/workhunt-claude-plugin/releases) and use **Add → Upload plugin**. Use the plugin ZIP, not GitHub's source archive. Upload a new copy for manual updates. Your organization may restrict these options.
+3. Open WorkHunt's plugin page. Under **Connectors**, connect WorkHunt and approve it on WorkHunt's own sign-in page. Ask “Use WorkHunt to get me set up.”
+
+An account install can sync to Claude Code when you sign in with the same Claude account and organization. If you already added WorkHunt as a custom connector, keep one connection. The connector supplies the tools; the plugin adds five guided skills. Removing a plugin does **not** disconnect an account: disconnect WorkHunt separately in Claude if you want to revoke access.
+
+### Claude Code marketplace
+
+For a machine-only install, run this in Claude Code (2.1.275 or newer):
 
 ```
-/plugin marketplace add coffeedroplabs/workhunt-claude-plugin
-/plugin install workhunt@workhunt
+/plugin install workhunt --marketplace coffeedroplabs/workhunt-claude-plugin
 ```
 
-Or from a shell:
+Or use the two shell commands:
 
-```
+```sh
 claude plugin marketplace add coffeedroplabs/workhunt-claude-plugin
 claude plugin install workhunt@workhunt
 ```
 
-Then run `/mcp`, select workhunt and sign in. You sign in and approve on WorkHunt's own page; Claude never sees your password.
+Open `/mcp` and connect WorkHunt. Update an existing Git marketplace install with `claude plugin update workhunt@workhunt`. Auto-update is off by default for this marketplace. If HTTP tools disappear after a network interruption, [Claude Code 2.1.348](https://code.claude.com/docs/en/changelog#2-1-348) fixes a regression in 2.1.347. Check connection status before trying again; never resubmit a paid request simply to find out whether it ran.
 
-### claude.ai and Claude Cowork
+An Anthropic directory listing is separate from these installation routes. See Anthropic's [platform table](https://claude.com/docs/plugins/platform-support) and [install guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
 
-Download `workhunt-plugin.zip` from the [latest release](https://github.com/coffeedroplabs/workhunt-claude-plugin/releases/latest), then in Claude open Customize > Plugins and upload it. Open the WorkHunt connector and sign in when asked.
+## Development and release
 
-If you already added the WorkHunt connector directly, you do not need both; the plugin adds the skills on top of the same connector.
-
-## Repository layout
-
-- `plugins/workhunt/` is the plugin: its manifest, the WorkHunt connector entry, five skills and the icon. It is the folder the Claude plugin directory scans, and the release zip is built from it. The directory refuses plugin files that contain commands or web addresses, so the plugin README has no install commands (they are above) and the eval suite lives outside it.
-- `evals/` holds the eval cases and tool mocks. `claude plugin eval` only reads cases inside the plugin, so `scripts/run-evals.sh` copies them into `plugins/workhunt/evals/` (gitignored) for a run.
-- `.claude-plugin/marketplace.json` lists the plugin, so `/plugin marketplace add coffeedroplabs/workhunt-claude-plugin` finds it.
-- `scripts/`, `.github/` and `docs/` are development tooling and submission notes. They sit outside the plugin folder so the directory does not hold the plugin for reviewing them.
-
-## Development
-
-- Validate the marketplace and the plugin: `claude plugin validate . --strict` and `claude plugin validate plugins/workhunt --strict --profile directory`
-- Run the repository checks CI runs: `./scripts/check-plugin.sh`
-- Run the evals: `./scripts/run-evals.sh`. They use mocked tools, so no real account or AI allowance is spent.
-- Iterate on one case: `./scripts/run-evals.sh --case <name> --runs 1 --ablation none`
-- Cases live in `evals/<case>/`, tool mocks in `evals/mocks/workhunt/`, and `_tools.json` there holds the server's real tools/list response.
-- Try a local checkout: `claude plugin marketplace add ./` then `claude plugin install workhunt@workhunt`.
-
-### Releasing
-
-1. If the server's tools changed, replace `evals/mocks/workhunt/_tools.json` with the live `tools/list` response and update any mock or skill that names a changed field.
-2. Bump `version` in `plugins/workhunt/.claude-plugin/plugin.json` (without a bump, `claude plugin update` reports nothing new) and add a dated entry to `CHANGELOG.md` (`## [x.y.z] - YYYY-MM-DD`).
-3. Run `./scripts/check-plugin.sh`, both validate commands above and `./scripts/run-evals.sh`; every case must pass.
-4. Merge to `main`, then `claude plugin tag --push plugins/workhunt`. The `workhunt--v<version>` tag runs the evals in CI and publishes a GitHub release with `workhunt-plugin.zip`.
+- The plugin lives in `plugins/workhunt/`. Only this folder goes in the release ZIP. Keep evals, tool mocks, CI and scripts outside it. The root `.claude-plugin/marketplace.json` is the Git marketplace, not the plugin upload manifest.
+- Use a supported recent Claude Code CLI. For validation of MCP entries and the directory listing fields, use version 2.1.281 or newer. Run `claude plugin validate . --strict`, `claude plugin validate plugins/workhunt --strict --profile directory` where the profile is available, and `./scripts/check-plugin.sh`. Local checks do not replace the developer portal's validation or review.
+- Eval cases live under `evals/`. The runner copies them into an ignored plugin eval folder. Tools use mocks, but the Claude agents and judge still use billable Claude inference. Run without production connectors and only with approval. For a focused run, use `./scripts/run-evals.sh --case <name> --runs 1 --ablation none --no-publish`. Reconfirm the tool contract before release independently; `_tools.json` is a versioned fixture, not a live guarantee.
+- Increment only the plugin manifest's version (the marketplace defers to it), add a dated CHANGELOG entry, validate both manifests, and run approved fictional evals. Treat a skipped model eval as unverified even if the workflow is green.
+- Check the [directory tracking and publish settings](docs/submission.md) **before merging**: a merge to the tracked branch can start an automatic update. After release approval, merge the reviewed commit and create `workhunt--v<version>` with `claude plugin tag --push plugins/workhunt`. That tag triggers the existing GitHub publishing workflow. Check the release tag, ZIP contents and digest. For an Anthropic listing, follow [the separate directory runbook](docs/submission.md) and verify the exact approved version actually goes live there.
 
 ## License
 
-MIT, see LICENSE.
-
-## Also listed on
-
-- [Claude AI Directory](https://www.claudeai.directory/launches/workhunt), a community directory not run by Anthropic.
+MIT. [Claude AI Directory](https://www.claudeai.directory/launches/workhunt) is a separate community site, not Anthropic approval.

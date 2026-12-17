@@ -1,8 +1,8 @@
 {
   "name": "workhunt",
   "displayName": "WorkHunt",
-  "version": "1.3.1",
-  "description": "Tailor your resume to any job posting, write a matching cover letter and interview prep, and track every application through your pipeline, without leaving Claude.",
+  "version": "1.3.2",
+  "description": "Use WorkHunt in Claude to tailor a resume to a job posting, prepare a matching cover letter, open or request interview prep for a tailored role, and review or update your application pipeline.",
   "author": {
     "name": "WorkHunt",
     "email": "support@workhunt.ai",

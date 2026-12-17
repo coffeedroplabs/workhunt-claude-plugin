@@ -1,75 +1,41 @@
-# Claude plugin directory submission
+# WorkHunt Claude directory review and publication
 
-Working notes for submitting at https://claude.ai/directory/manage (Submit new > Plugin bundle). Checked boxes were verified on 2026-11-11; the rest need your accounts.
+A GitHub release publishes the ZIP, not a directory listing. The Git marketplace follows the repository's default branch. Anthropic's directory separately tracks a branch or tag for the plugin bundle and a URL for the connector. It is not the `claude-plugins-official` marketplace. See [Claude Code distribution](https://code.claude.com/docs/en/plugins/publish) and [Anthropic's two-listing instructions](https://claude.com/docs/directory/publish).
 
-## Before submitting
+## Before merging or tagging
 
-- [x] No plugin file holds commands or web addresses the directory policy refuses: v1.2.0 was refused for the install commands in the plugin README and the links in the eval mocks. From 1.3.1 the evals live in `evals/` at the root and the install commands in the root README; `scripts/check-plugin.sh` guards both.
+- Open [Submissions](https://claude.ai/directory/manage) in the Claude organization that owns WorkHunt. Check for both existing listings, including pending or rejected versions. Use the owning organization: the first organization to submit a repository folder controls its listing.
+- Record the plugin's tracked branch or tag, current live commit, review state and auto-publish setting. A blank ref follows the default branch. Pushing a tracked branch can trigger a scan by webhook or scheduled check; disabling a webhook does **not** stop the scheduled check. After the first publication, a passing version can go live automatically. Confirm the release is approved for that audience before a push. If manual control is required, have the publisher turn off auto-publish first.
+- For a tag-pinned listing, a new GitHub tag alone does not switch the listing. Under Settings, change the tracked tag only when authorized. That starts a scan, can cancel a pending publish request, and is unavailable during review. Never move or force a released tag.
 
-- [x] The repository is public.
-- [x] `main` has the `Validate` workflow passing.
-- [x] `workhunt--v<version>` is tagged and the GitHub release has `workhunt-plugin.zip`.
-- [ ] The WorkHunt connector (the MCP server at `https://api.workhunt.ai/mcp`) is submitted or listed as a connector.
-- [ ] Tool descriptions on the server contain no instructions aimed at Claude. `tailor_resume` and `get_resume` used to; the fix is on `resumae-api` `main` and was deployed to production (Fly v488) on 2026-11-11. Tick this once a signed-in `tools/list` shows the new wording. The skills carry the guidance instead.
-- [ ] `evals/mocks/workhunt/_tools.json` matches the live connector's tools (names, descriptions and input fields). It holds the corrected `tailor_resume` and `get_resume` descriptions, so tick it together with the item above.
-- [ ] A reviewer test account exists (see below).
-- [x] Privacy, terms, contact and setup URLs in `plugins/workhunt/.claude-plugin/plugin.json` load without signing in.
-- [x] The MCP endpoint answers unauthenticated requests with 401 and OAuth metadata (PKCE S256, dynamic client registration, refresh tokens).
-- [ ] The release zip uploads cleanly in claude.ai and Claude Cowork. If the upload rejects the `argument-hint` key in `plugins/workhunt/skills/{tailor,prep,track}/SKILL.md`, remove it; `$ARGUMENTS` works without it.
+## Prepare the exact version
 
-## Source
+1. Candidate is the public repo `coffeedroplabs/workhunt-claude-plugin`, plugin folder `plugins/workhunt`, with a non-reused manifest version. Run strict local marketplace and plugin checks plus the separate repository validator. Run approved fictional model evals with mocked tools only; a skipped eval is not a pass. Review the exact release ZIP, paths and SHA-256. Never include test fixtures, CI, scripts, personal data or credentials in the plugin.
+2. Confirm the listing's documentation, support, privacy and terms; verify contact and ownership. The packaged client uses one fixed HTTPS WorkHunt MCP endpoint, no local server or credential setting. Verify the live connector separately using an authorized synthetic reviewer account: OAuth, transport, tool titles and read/write annotations, job posting links, duplicate/uncertain outcomes, and alignment of tool descriptions/IDs with the packaged skills. Do not claim MCP file uploads from Claude based on another client's schema. The package guides users to WorkHunt Builder for file uploads, accepts only their explicitly supplied resume text for in-Claude baseline setup, and never reads attached files or past chats for that import.
+3. Reconfirm required data-handling disclosures with the data owner from current public privacy materials and actual processing. Include the explicitly supplied resume text, job text or link, and application data when authorized; name the WorkHunt endpoint and disclose where stored data and AI processing go, retention, deletion and eligibility as actually implemented. Do not copy historic processor or token lifetime claims into the portal. Prepare a seeded standard account with invented roles and saved prep, eligible access for explicit test generation, and at least three working prompts. Do not put reviewer credentials in a repo, package, chat or report; the authorized owner supplies them through the approved review channel.
 
-- Repository: `coffeedroplabs/workhunt-claude-plugin`
-- Plugin path: `plugins/workhunt`. The directory then scans only that folder; submitted from the repository root it also scans `scripts/` and `.github/`, and holds the plugin for a reviewer.
-- Track: `main`, publishing each version manually until a few releases have gone through.
+### Example reviewer prompts, for the synthetic account only
 
-## Listing details
+- “Use WorkHunt to get me set up.”
+- “Show me the existing prep for my Lantern Transit interview.”
+- “How is my application pipeline going? Don't change any stages.”
+- “Tailor my resume to this fictional Lantern Transit ad: …” explicitly uses one session. Treat missing Prep generation as a separate approved request.
 
-- Name: WorkHunt
-- Short description: Tailor resumes to job postings and track your job applications with WorkHunt.
-- Long description: Tailor your resume to any job posting, write a matching cover letter and interview prep, and track every application through your pipeline, without leaving Claude. Five skills get you set up and cover the parts of a job search you repeat: tailoring to a posting, reviewing your pipeline, preparing for interviews and logging what happened.
-- Category: Productivity
-- Example prompts:
-  - "Use WorkHunt to get me set up"
-  - "Tailor my resume to this job: [paste the posting]"
-  - "How's my job hunt going?"
-  - "Prep me for my Northwind interview"
-  - "Applied to Contoso for Software Engineer today, phone screen next Tuesday"
-- Icon: `plugins/workhunt/assets/icon.png` (512 x 512)
-- Documentation: https://workhunt.ai/claude/
-- Support: https://workhunt.ai/contact/ and support@workhunt.ai
-- Privacy policy: https://workhunt.ai/privacy/
-- Terms: https://workhunt.ai/terms/
+## Submit or update both listings
 
-## Data handling
+Use an eligible paid Claude publisher with the correct role and a linked GitHub account that can push to the repository. Continue an existing submission rather than starting a duplicate. Review the [Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) and terms before submitting.
 
-- What leaves Claude: the job posting text or link the user asks to tailor to, and the application details the user asks to log (company, role, status, dates, notes). Sent only to `https://api.workhunt.ai/mcp`, only when Claude calls a tool.
-- What comes back: the user's own resumes, cover letters, interview prep and applications.
-- Authentication: OAuth on WorkHunt's sign-in page. The plugin holds no credentials and has no `userConfig`.
-- Local execution: none. No hooks, commands, agents or bundled binaries.
-- Other network access: none by the plugin or by Claude. A job posting link the user supplies goes to WorkHunt's `tailor_resume` tool, which reads the page on WorkHunt's servers.
-- Storage: Sydney, Australia (database, file storage and API hosting). WorkHunt stores what Claude's requests create (tailored resumes, cover letters, interview prep, applications) in the user's account.
-- AI processing on WorkHunt's side: tailored resumes are written by Anthropic (Claude), which deletes the content within 30 days and does not train on it; cover letters, interview prep and job analysis go through OpenRouter (currently Google), with data collection disabled, as does the tailored resume when Claude is unavailable.
-- Retention: data is kept while the account is open. Deleting the account from Settings takes effect immediately; only billing records and audit entries required by law are kept.
-- Connection: access tokens last an hour and renew for up to 30 days of inactivity, at most 90 days after approval. Users disconnect from Claude's connector settings.
-- Model training and sale: resume and job-search content is not used to train AI models, and personal information is not sold.
+1. **MCP connector first.** In the [developer portal](https://claude.ai/directory/manage), confirm the existing [connector](https://claude.com/docs/connectors/building/submission) or submit the fixed URL `https://api.workhunt.ai/mcp`. Verify actual tool names, descriptions, annotations, auth, privacy and support in the portal. Fix missing or misleading tool descriptions on the server. Provide carousel screenshots and paired prompts if submitting an MCP App. Do not advertise native attachments without testing [Claude's file-transfer protocol](https://claude.com/docs/connectors/building/files) with a linked directory connector and approved hosts.
+2. **Plugin bundle second.** Submit `coffeedroplabs/workhunt-claude-plugin`, folder `plugins/workhunt`, not the repository root or the release ZIP. Use the same Claude organization and exact server URL so the listings can be paired. Choose the approved ref, run **Validate** in the portal, resolve all blocking findings in the [checklist](https://claude.com/docs/plugins/pre-submission-checklist) and verify the exact commit. The portal checks more than the CLI. Review listing details and data handling before submission. New desktop-extension (MCPB) listings are not the route for this plugin.
+3. **Follow the review.** Check the plugin's Versions and Review tabs. For a rejected submission, address requested changes and use **Resubmit for review**. Otherwise a fix on the tracked branch can be scanned with **Check for new commits**. Only the plugin folder is scanned; keep installation commands in the repository README and eval cases outside that folder.
+4. **Confirm publication.** Follow the [publication guide](https://claude.com/docs/plugins/submit) for the first Publish action and any reviewer step. Check both listings, the exact live plugin version, and an isolated test install. A passed scan is not publication. Keep the previous GitHub ZIP as a fallback and fix forward with a new version.
 
-These statements were checked against https://workhunt.ai/privacy/ (last updated 8 November 2026) on 2026-11-11.
+### Other distribution and sign-in options
 
-## Compliance
+The [Enterprise Plugins API](https://platform.claude.com/docs/en/release-notes/overview) manages an organization's private distribution. It does not publish this public directory listing. [Sign in with Claude](https://claude.com/docs/connectors/building/sign-in-with-claude) is a separate beta for a Verified remote connector. It requires a server-side integration and a Claude OAuth app. Neither option is required to install this package; keep using WorkHunt's existing sign-in flow.
 
-- Licence: MIT (`LICENSE`).
-- Destructive actions: none. No tool deletes anything; every tool declares `destructiveHint: false`.
-- Paid usage: tailoring spends one of the user's daily AI tailoring sessions, and interview prep needs a WorkHunt pass. The skills ask before tailoring unless the user asked for it directly.
+### Listing references
 
-## Reviewer test account
-
-Provide through the form, never in this repository:
-
-- An account with a baseline resume, at least five applications across stages (one with a tailored session), an active WorkHunt pass and enough daily allowance for several tailoring runs.
-- Steps: install the plugin, sign in to the WorkHunt connector, then try the five example prompts above.
-
-## After listing
-
-- Replace the README line "The plugin will also be in the Claude plugin directory once it is listed there." with the directory install step.
-- Ask about a listing in `anthropics/claude-plugins-official` through that repository's submission form or an Anthropic contact.
+- WorkHunt · Productivity · `plugins/workhunt/assets/icon.png`
+- [Setup](https://workhunt.ai/claude/) · [Support](https://workhunt.ai/contact/) · [Privacy](https://workhunt.ai/privacy/) · [Terms](https://workhunt.ai/terms/)
+- Suggested summary: Tailor a resume, request a cover letter, review interview prep and track applications with WorkHunt in Claude.
