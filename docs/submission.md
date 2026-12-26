@@ -1,22 +1,22 @@
-# WorkHunt Claude directory review and publication
+# workhunt Claude directory review and publication
 
 A GitHub release publishes the ZIP, not a directory listing. The Git marketplace follows the repository's default branch. Anthropic's directory separately tracks a branch or tag for the plugin bundle and a URL for the connector. It is not the `claude-plugins-official` marketplace. See [Claude Code distribution](https://code.claude.com/docs/en/plugins/publish) and [Anthropic's two-listing instructions](https://claude.com/docs/directory/publish).
 
 ## Before merging or tagging
 
-- Open [Submissions](https://claude.ai/directory/manage) in the Claude organization that owns WorkHunt. Check for both existing listings, including pending or rejected versions. Use the owning organization: the first organization to submit a repository folder controls its listing.
+- Open [Submissions](https://claude.ai/directory/manage) in the Claude organization that owns workhunt. Check for both existing listings, including pending or rejected versions. Use the owning organization: the first organization to submit a repository folder controls its listing.
 - Record the plugin's tracked branch or tag, current live commit, review state and auto-publish setting. A blank ref follows the default branch. Pushing a tracked branch can trigger a scan by webhook or scheduled check; disabling a webhook does **not** stop the scheduled check. After the first publication, a passing version can go live automatically. Confirm the release is approved for that audience before a push. If manual control is required, have the publisher turn off auto-publish first.
 - For a tag-pinned listing, a new GitHub tag alone does not switch the listing. Under Settings, change the tracked tag only when authorized. That starts a scan, can cancel a pending publish request, and is unavailable during review. Never move or force a released tag.
 
 ## Prepare the exact version
 
 1. Candidate is the public repo `coffeedroplabs/workhunt-claude-plugin`, plugin folder `plugins/workhunt`, with a non-reused manifest version. Run strict local marketplace and plugin checks plus the separate repository validator. Run approved fictional model evals with mocked tools only; a skipped eval is not a pass. Review the exact release ZIP, paths and SHA-256. Never include test fixtures, CI, scripts, personal data or credentials in the plugin.
-2. Confirm the listing's documentation, support, privacy and terms; verify contact and ownership. The packaged client uses one fixed HTTPS WorkHunt MCP endpoint, no local server or credential setting. Verify the live connector separately using an authorized synthetic reviewer account: OAuth, transport, tool titles and read/write annotations, job posting links, duplicate/uncertain outcomes, and alignment of tool descriptions/IDs with the packaged skills. Do not claim MCP file uploads from Claude based on another client's schema. The package guides users to WorkHunt Builder for file uploads, accepts only their explicitly supplied resume text for in-Claude baseline setup, and never reads attached files or past chats for that import.
-3. Reconfirm required data-handling disclosures with the data owner from current public privacy materials and actual processing. Include the explicitly supplied resume text, job text or link, and application data when authorized; name the WorkHunt endpoint and disclose where stored data and AI processing go, retention, deletion and eligibility as actually implemented. Do not copy historic processor or token lifetime claims into the portal. Prepare a seeded standard account with invented roles and saved prep, eligible access for explicit test generation, and at least three working prompts. Do not put reviewer credentials in a repo, package, chat or report; the authorized owner supplies them through the approved review channel.
+2. Confirm the listing's documentation, support, privacy and terms; verify contact and ownership. The packaged client uses one fixed HTTPS workhunt MCP endpoint, no local server or credential setting. Verify the live connector separately using an authorized synthetic reviewer account: OAuth, transport, tool titles and read/write annotations, job posting links, duplicate/uncertain outcomes, and alignment of tool descriptions/IDs with the packaged skills. Do not claim MCP file uploads from Claude based on another client's schema. The package guides users to workhunt Builder for file uploads, accepts only their explicitly supplied resume text for in-Claude baseline setup, and never reads attached files or past chats for that import.
+3. Reconfirm required data-handling disclosures with the data owner from current public privacy materials and actual processing. Include the explicitly supplied resume text, job text or link, and application data when authorized; name the workhunt endpoint and disclose where stored data and AI processing go, retention, deletion and eligibility as actually implemented. Do not copy historic processor or token lifetime claims into the portal. Prepare a seeded standard account with invented roles and saved prep, eligible access for explicit test generation, and at least three working prompts. Do not put reviewer credentials in a repo, package, chat or report; the authorized owner supplies them through the approved review channel.
 
 ### Example reviewer prompts, for the synthetic account only
 
-- “Use WorkHunt to get me set up.”
+- “Use workhunt to get me set up.”
 - “Show me the existing prep for my Lantern Transit interview.”
 - “How is my application pipeline going? Don't change any stages.”
 - “Tailor my resume to this fictional Lantern Transit ad: …” explicitly uses one session. Treat missing Prep generation as a separate approved request.
@@ -32,10 +32,10 @@ Use an eligible paid Claude publisher with the correct role and a linked GitHub 
 
 ### Other distribution and sign-in options
 
-The [Enterprise Plugins API](https://platform.claude.com/docs/en/release-notes/overview) manages an organization's private distribution. It does not publish this public directory listing. [Sign in with Claude](https://claude.com/docs/connectors/building/sign-in-with-claude) is a separate beta for a Verified remote connector. It requires a server-side integration and a Claude OAuth app. Neither option is required to install this package; keep using WorkHunt's existing sign-in flow.
+The [Enterprise Plugins API](https://platform.claude.com/docs/en/release-notes/overview) manages an organization's private distribution. It does not publish this public directory listing. [Sign in with Claude](https://claude.com/docs/connectors/building/sign-in-with-claude) is a separate beta for a Verified remote connector. It requires a server-side integration and a Claude OAuth app. Neither option is required to install this package; keep using workhunt's existing sign-in flow.
 
 ### Listing references
 
-- WorkHunt · Productivity · `plugins/workhunt/assets/icon.png`
+- workhunt · Productivity · `plugins/workhunt/assets/icon.png`
 - [Setup](https://workhunt.ai/claude/) · [Support](https://workhunt.ai/contact/) · [Privacy](https://workhunt.ai/privacy/) · [Terms](https://workhunt.ai/terms/)
-- Suggested summary: Tailor a resume, request a cover letter, review interview prep and track applications with WorkHunt in Claude.
+- Suggested summary: Tailor a resume, request a cover letter, review interview prep and track applications with workhunt in Claude.

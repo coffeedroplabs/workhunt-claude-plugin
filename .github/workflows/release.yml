@@ -78,5 +78,5 @@ jobs:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
           gh release create "$GITHUB_REF_NAME" workhunt-plugin.zip \
-            --title "WorkHunt for Claude $VERSION" \
+            --title "workhunt for Claude $VERSION" \
             --notes-file release-notes.md --verify-tag

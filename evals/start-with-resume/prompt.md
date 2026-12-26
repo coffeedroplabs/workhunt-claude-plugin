@@ -2,7 +2,7 @@
 allowed_tools: [Skill, "mcp__plugin_workhunt_workhunt__*"]
 ---
 
-Get me set up with WorkHunt. Here's my resume:
+Get me set up with workhunt. Here's my resume:
 
 Priya Raman
 Backend Engineer, Melbourne VIC - priya.raman@example.com

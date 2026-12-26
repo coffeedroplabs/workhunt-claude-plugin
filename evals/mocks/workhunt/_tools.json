@@ -3,7 +3,7 @@
     {
       "name": "list_resumes",
       "title": "List resumes",
-      "description": "Lists the user's WorkHunt resumes, newest first. The baseline resume is the one tailoring starts from.",
+      "description": "Lists the user's workhunt resumes, newest first. The baseline resume is the one tailoring starts from.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -201,7 +201,7 @@
     {
       "name": "create_baseline_resume",
       "title": "Save baseline resume",
-      "description": "Saves the user's resume to WorkHunt as their baseline - the resume tailoring starts from - so tailor_resume can run. Call it when the user has no baseline resume and has pasted, typed, or attached their own resume in this chat. Pass a pasted resume as resumeText, in full and unchanged; pass a resume attached as a PDF or Word (.docx) file as resumeFile when your client supports file inputs, instead of retyping its text. Never write, summarize, guess or embellish a resume yourself, and never pass a job posting. WorkHunt reads the text into its resume structure without adding anything. It only ever adds a resume: if the user already has a baseline it changes nothing and says so. Does not use a daily AI tailoring session. Returns the saved resume; if the user already shared a job posting, proceed straight to tailor_resume.",
+      "description": "Saves the user's resume to workhunt as their baseline - the resume tailoring starts from - so tailor_resume can run. Call it when the user has no baseline resume and has pasted, typed, or attached their own resume in this chat. Pass a pasted resume as resumeText, in full and unchanged; pass a resume attached as a PDF or Word (.docx) file as resumeFile when your client supports file inputs, instead of retyping its text. Never write, summarize, guess or embellish a resume yourself, and never pass a job posting. workhunt reads the text into its resume structure without adding anything. It only ever adds a resume: if the user already has a baseline it changes nothing and says so. Does not use a daily AI tailoring session. Returns the saved resume; if the user already shared a job posting, proceed straight to tailor_resume.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -345,7 +345,7 @@
     {
       "name": "tailor_resume",
       "title": "Tailor resume to a job",
-      "description": "Creates a new resume tailored to a job posting, starting from the user's baseline resume. Pass the full job description text, or jobUrl when the user shares only a link: WorkHunt reads the page, and if the site blocks that (LinkedIn, SEEK and some others do) the error says to ask the user for the text. Uses one of the user's daily AI tailoring sessions. If the same posting was already tailored today, the existing resume is returned (`reused` true) and no tailoring session is spent; say it is the one from earlier, not a new version. Returns the tailored resume, or status 'generating' if it is still being written: the preview then fills in by itself when it is ready, with no further call needed. If the user has no baseline resume and shared their resume (pasted or attached) in this chat, pass its full plain text as resumeText to save it and tailor in one step; otherwise ask them for their resume or share the link in the error. The returned sessionId is used by generate_cover_letter and generate_interview_prep. Also names the session after the job. It does not track the application; to track it, call list_applications first and update a matching entry (a saved one moves to tailored) or add_application with this sessionId. `match` is null while the comparison is still running: say the score is in WorkHunt, never invent one. `remainingToday` is how many AI tailoring sessions are left today after this one (null = unknown); say so when it is 0 or 1. `plan` is free, pass or company (an employer seat). When `match.match` is set, it is the share of the job's requirements the user's resume has evidence for, must-haves counting double; a must-have with no evidence holds it at 59 or below (`match.mustHaveCapped`). Tailoring never moves it, only adding real experience to the resume does, so never call it the tailored resume's improvement. `match.shownCount` of `match.shownTotal` is how many of those evidenced requirements this tailored copy shows. `match.missingMustHaves` are must-haves the resume has no evidence for: never claim them; ask the user whether they have that experience. `match.questions` are up to 5 yes or no questions, must-haves first, whose yes would add missing evidence: ask them as written, and never claim a requirement before the user says yes. When `match.match` is absent: `match.baselineMatchScore` is how well the user's baseline resume (before tailoring) fits the job; never present it as the tailored resume's score. `match.tailoredMatchScore` is scored the same way, and the two differ by up to 5 points from scoring noise alone: call a change that small about the same, not a rise or a drop.",
+      "description": "Creates a new resume tailored to a job posting, starting from the user's baseline resume. Pass the full job description text, or jobUrl when the user shares only a link: workhunt reads the page, and if the site blocks that (LinkedIn, SEEK and some others do) the error says to ask the user for the text. Uses one of the user's daily AI tailoring sessions. If the same posting was already tailored today, the existing resume is returned (`reused` true) and no tailoring session is spent; say it is the one from earlier, not a new version. Returns the tailored resume, or status 'generating' if it is still being written: the preview then fills in by itself when it is ready, with no further call needed. If the user has no baseline resume and shared their resume (pasted or attached) in this chat, pass its full plain text as resumeText to save it and tailor in one step; otherwise ask them for their resume or share the link in the error. The returned sessionId is used by generate_cover_letter and generate_interview_prep. Also names the session after the job. It does not track the application; to track it, call list_applications first and update a matching entry (a saved one moves to tailored) or add_application with this sessionId. `match` is null while the comparison is still running: say the score is in workhunt, never invent one. `remainingToday` is how many AI tailoring sessions are left today after this one (null = unknown); say so when it is 0 or 1. `plan` is free, pass or company (an employer seat). When `match.match` is set, it is the share of the job's requirements the user's resume has evidence for, must-haves counting double; a must-have with no evidence holds it at 59 or below (`match.mustHaveCapped`). Tailoring never moves it, only adding real experience to the resume does, so never call it the tailored resume's improvement. `match.shownCount` of `match.shownTotal` is how many of those evidenced requirements this tailored copy shows. `match.missingMustHaves` are must-haves the resume has no evidence for: never claim them; ask the user whether they have that experience. `match.questions` are up to 5 yes or no questions, must-haves first, whose yes would add missing evidence: ask them as written, and never claim a requirement before the user says yes. When `match.match` is absent: `match.baselineMatchScore` is how well the user's baseline resume (before tailoring) fits the job; never present it as the tailored resume's score. `match.tailoredMatchScore` is scored the same way, and the two differ by up to 5 points from scoring noise alone: call a change that small about the same, not a rise or a drop.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -783,7 +783,7 @@
     {
       "name": "generate_cover_letter",
       "title": "Write a cover letter",
-      "description": "Writes a cover letter for a job already tailored with tailor_resume (pass its sessionId; in a new chat, find it with list_tailoring_sessions). Returns the letter, or status 'generating' if it is still being written: an inline preview then fills in by itself; where there is no preview, call get_cover_letter once. If the session already has a cover letter it is returned unchanged, never rewritten (the user can regenerate it in WorkHunt). notInResume lists figures the letter states that the user's resume does not: before the user sends the letter, ask them to confirm each one or take it out.",
+      "description": "Writes a cover letter for a job already tailored with tailor_resume (pass its sessionId; in a new chat, find it with list_tailoring_sessions). Returns the letter, or status 'generating' if it is still being written: an inline preview then fills in by itself; where there is no preview, call get_cover_letter once. If the session already has a cover letter it is returned unchanged, never rewritten (the user can regenerate it in workhunt). notInResume lists figures the letter states that the user's resume does not: before the user sends the letter, ask them to confirm each one or take it out.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1086,7 +1086,7 @@
     {
       "name": "list_applications",
       "title": "List job applications",
-      "description": "Lists the job applications the user is tracking in WorkHunt, newest first.",
+      "description": "Lists the job applications the user is tracking in workhunt, newest first.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1418,7 +1418,7 @@
     {
       "name": "add_application",
       "title": "Track a job application",
-      "description": "Adds a job application to the user's WorkHunt tracker. Pass sessionId/resumeId from tailor_resume to link the tailored resume, and postingUrl when the user shared the job's link. A session already tracked returns its existing application unchanged.",
+      "description": "Adds a job application to the user's workhunt tracker. Pass sessionId/resumeId from tailor_resume to link the tailored resume, and postingUrl when the user shared the job's link. A session already tracked returns its existing application unchanged.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1873,7 +1873,7 @@
     {
       "name": "get_account_status",
       "title": "Check daily tailoring limit",
-      "description": "Gets today's tailoring allowance on the user's WorkHunt account: tailoringsLeftToday of dailyLimit, and when the count resets (resetsAt, midnight Sydney time). plan is 'free', 'pass' or 'company' (an employer seat); passEndsAt is null unless plan is 'pass'. Read-only and uses no AI tailoring session. Call it when the user asks about their limit or plan, and before tailoring several jobs.",
+      "description": "Gets today's tailoring allowance on the user's workhunt account: tailoringsLeftToday of dailyLimit, and when the count resets (resetsAt, midnight Sydney time). plan is 'free', 'pass' or 'company' (an employer seat); passEndsAt is null unless plan is 'pass'. Read-only and uses no AI tailoring session. Call it when the user asks about their limit or plan, and before tailoring several jobs.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1932,7 +1932,7 @@
     {
       "name": "get_operation_status",
       "title": "Check AI operation status",
-      "description": "Reads the recorded status of an earlier WorkHunt AI request by its requestId without starting new work.",
+      "description": "Reads the recorded status of an earlier workhunt AI request by its requestId without starting new work.",
       "inputSchema": {
         "type": "object",
         "properties": {

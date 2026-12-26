@@ -1,16 +1,16 @@
-# WorkHunt for Claude
+# workhunt for Claude
 
-Tailor your resume to a job posting, request a matching cover letter or prepare for an interview for a tailored role, and review or update your WorkHunt application pipeline. See the [plugin README](plugins/workhunt/README.md) for skills, privacy and support.
+Tailor your resume to a job posting, request a matching cover letter or prepare for an interview for a tailored role, and review or update your workhunt application pipeline. See the [plugin README](plugins/workhunt/README.md) for skills, privacy and support.
 
 ## Install
 
 ### Claude on the web, Claude Desktop and Cowork
 
 1. Open [Plugins](https://claude.ai/plugins). Some workspaces still show **Customize → Plugins** during the [rollout](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page).
-2. Choose **Add → Add marketplace → Add from a repository**, enter `coffeedroplabs/workhunt-claude-plugin`, then add WorkHunt. Alternatively, download `workhunt-plugin.zip` from the [GitHub releases](https://github.com/coffeedroplabs/workhunt-claude-plugin/releases) and use **Add → Upload plugin**. Use the plugin ZIP, not GitHub's source archive. Upload a new copy for manual updates. Your organization may restrict these options.
-3. Open WorkHunt's plugin page. Under **Connectors**, connect WorkHunt and approve it on WorkHunt's own sign-in page. Ask “Use WorkHunt to get me set up.”
+2. Choose **Add → Add marketplace → Add from a repository**, enter `coffeedroplabs/workhunt-claude-plugin`, then add workhunt. Alternatively, download `workhunt-plugin.zip` from the [GitHub releases](https://github.com/coffeedroplabs/workhunt-claude-plugin/releases) and use **Add → Upload plugin**. Use the plugin ZIP, not GitHub's source archive. Upload a new copy for manual updates. Your organization may restrict these options.
+3. Open workhunt's plugin page. Under **Connectors**, connect workhunt and approve it on workhunt's own sign-in page. Ask “Use workhunt to get me set up.”
 
-An account install can sync to Claude Code when you sign in with the same Claude account and organization. If you already added WorkHunt as a custom connector, keep one connection. The connector supplies the tools; the plugin adds five guided skills. Removing a plugin does **not** disconnect an account: disconnect WorkHunt separately in Claude if you want to revoke access.
+An account install can sync to Claude Code when you sign in with the same Claude account and organization. If you already added workhunt as a custom connector, keep one connection. The connector supplies the tools; the plugin adds five guided skills. Removing a plugin does **not** disconnect an account: disconnect workhunt separately in Claude if you want to revoke access.
 
 ### Claude Code marketplace
 
@@ -27,7 +27,7 @@ claude plugin marketplace add coffeedroplabs/workhunt-claude-plugin
 claude plugin install workhunt@workhunt
 ```
 
-Open `/mcp` and connect WorkHunt. Update an existing Git marketplace install with `claude plugin update workhunt@workhunt`. Auto-update is off by default for this marketplace. If HTTP tools disappear after a network interruption, [Claude Code 2.1.348](https://code.claude.com/docs/en/changelog#2-1-348) fixes a regression in 2.1.347. Check connection status before trying again; never resubmit a paid request simply to find out whether it ran.
+Open `/mcp` and connect workhunt. Update an existing Git marketplace install with `claude plugin update workhunt@workhunt`. Auto-update is off by default for this marketplace. If HTTP tools disappear after a network interruption, [Claude Code 2.1.348](https://code.claude.com/docs/en/changelog#2-1-348) fixes a regression in 2.1.347. Check connection status before trying again; never resubmit a paid request simply to find out whether it ran.
 
 An Anthropic directory listing is separate from these installation routes. See Anthropic's [platform table](https://claude.com/docs/plugins/platform-support) and [install guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
 

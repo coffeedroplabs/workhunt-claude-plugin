@@ -1,15 +1,15 @@
 {
   "name": "workhunt",
-  "description": "WorkHunt's maintained Claude plugin marketplace for resume tailoring, interview prep and job application tracking.",
+  "description": "workhunt's maintained Claude plugin marketplace for resume tailoring, interview prep and job application tracking.",
   "owner": {
-    "name": "WorkHunt",
+    "name": "workhunt",
     "email": "support@workhunt.ai"
   },
   "plugins": [
     {
       "name": "workhunt",
       "source": "./plugins/workhunt",
-      "description": "Tailor resumes to job postings and track your job applications with WorkHunt.",
+      "description": "Tailor resumes to job postings and track your job applications with workhunt.",
       "category": "productivity",
       "tags": [
         "resume",

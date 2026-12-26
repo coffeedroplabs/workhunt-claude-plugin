@@ -1,17 +1,17 @@
 ---
 name: prep
-description: "Prepares the user for a job interview with WorkHunt interview prep (likely questions, a company brief, recruiter-screen scripts) and can run a short mock interview. Use when the user has an interview or screen coming up for a job they are tracking or tailored for, or asks to prep, practise or rehearse for an interview."
+description: "Prepares the user for a job interview with workhunt interview prep (likely questions, a company brief, recruiter-screen scripts) and can run a short mock interview. Use when the user has an interview or screen coming up for a job they are tracking or tailored for, or asks to prep, practise or rehearse for an interview."
 argument-hint: "[company or role]"
 ---
 
 # Prepare for an interview
 
-Get the user ready for a specific interview using the prep WorkHunt already holds for their tailored session.
+Get the user ready for a specific interview using the prep workhunt already holds for their tailored session.
 
 ## Find and read the role
 
-1. Use the exact session for the requested role if WorkHunt has already returned it in this request. Otherwise use list_applications, checking each page and matching the company and role in $ARGUMENTS or the user's request. Prefer a linked sessionId. If the user is looking for earlier tailored work without a linked session, check list_tailoring_sessions too.
-2. Ask which job if several match. Never attach a session to a tracker entry yourself. If you cannot identify the right session, explain that WorkHunt prep requires a tailored session, offer to tailor first, then stop.
+1. Use the exact session for the requested role if workhunt has already returned it in this request. Otherwise use list_applications, checking each page and matching the company and role in $ARGUMENTS or the user's request. Prefer a linked sessionId. If the user is looking for earlier tailored work without a linked session, check list_tailoring_sessions too.
+2. Ask which job if several match. Never attach a session to a tracker entry yourself. If you cannot identify the right session, explain that workhunt prep requires a tailored session, offer to tailor first, then stop.
 3. Call get_interview_prep(sessionId) before any generation, including on repeat requests. It reads saved prep without using a preview slot. A specific "no interview prep for that session" message means nothing was returned; a suggestion to generate is not permission. Stop on other errors or unknown results.
 4. For a request to show, review or rehearse only, use what was returned. Say which requested sections are missing. Offer to create them if helpful but never start without the user's request.
 
@@ -34,9 +34,9 @@ Proceed only for an explicit request to generate missing prep for this role. A c
 
 ## Rules
 
-- Tools are named by their bare names (get_interview_prep, generate_interview_prep, get_account_status, list_applications, list_tailoring_sessions). Depending on the client they carry a prefix such as mcp__plugin_workhunt_workhunt__ or a connector prefix; any WorkHunt tool with the matching bare name is the right one. If no WorkHunt tools are available at all, tell the user to connect WorkHunt (in Claude Code, run /mcp and sign in to "workhunt") and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
-- Never delete anything. There are no delete tools; deleting and editing resume content happen in the WorkHunt app.
-- Explain errors in plain words with any relevant WorkHunt link and do not retry the failed call. A definite “no saved prep” response can lead to the separate generation step only under the rules above.
-- End with the WorkHunt link the last relevant tool returned (`openUrl`, `tailorUrl`, `editUrl` or `trackerUrl`) so the user can review or continue in WorkHunt.
+- Tools are named by their bare names (get_interview_prep, generate_interview_prep, get_account_status, list_applications, list_tailoring_sessions). Depending on the client they carry a prefix such as mcp__plugin_workhunt_workhunt__ or a connector prefix; any workhunt tool with the matching bare name is the right one. If no workhunt tools are available at all, tell the user to connect workhunt (in Claude Code, run /mcp and sign in to "workhunt") and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
+- Never delete anything. There are no delete tools; deleting and editing resume content happen in the workhunt app.
+- Explain errors in plain words with any relevant workhunt link and do not retry the failed call. A definite “no saved prep” response can lead to the separate generation step only under the rules above.
+- End with the workhunt link the last relevant tool returned (`openUrl`, `tailorUrl`, `editUrl` or `trackerUrl`) so the user can review or continue in workhunt.
 - Dates go to tools as ISO 8601 (YYYY-MM-DD).
 - Never invent facts about the company beyond the brief. If the user asks something the brief does not cover, say the brief does not cover it and suggest where they could check.

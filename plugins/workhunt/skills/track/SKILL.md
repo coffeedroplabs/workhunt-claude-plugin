@@ -1,12 +1,12 @@
 ---
 name: track
-description: "Logs job application updates in the WorkHunt tracker from a plain-language message: a new application, a job saved for later, a status change, an interview or next-step date, or a note. Use when the user says they applied somewhere, wants a job saved to apply to later, heard back, got an interview, offer or rejection, or wants to record something about an application."
+description: "Logs job application updates in the workhunt tracker from a plain-language message: a new application, a job saved for later, a status change, an interview or next-step date, or a note. Use when the user says they applied somewhere, wants a job saved to apply to later, heard back, got an interview, offer or rejection, or wants to record something about an application."
 argument-hint: "[what happened, e.g. applied to Contoso SWE today]"
 ---
 
 # Log an application update
 
-Turn a plain-language update into the right WorkHunt tracker write.
+Turn a plain-language update into the right workhunt tracker write.
 
 ## Before writing
 
@@ -27,9 +27,9 @@ stage records a report, not proof that a specific file was submitted.
 
 ## Rules
 
-- Tools are named by their bare names (list_applications, add_application, ...). Depending on the client they carry a prefix such as mcp__plugin_workhunt_workhunt__ or a connector prefix; any WorkHunt tool with the matching bare name is the right one. If no WorkHunt tools are available at all, tell the user to connect WorkHunt (in Claude Code, run /mcp and sign in to "workhunt") and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
-- Never delete anything (there are no delete tools). Deleting and editing resume content happen in the WorkHunt app.
-- A WorkHunt tool error is written for the user (e.g. "Set a baseline resume first ...", a daily limit, "needs a WorkHunt pass"). Relay it in plain words, include any link it contains, and do not retry the call.
-- End with the WorkHunt link the last relevant tool returned (tailorUrl, editUrl, openUrl or trackerUrl) so the user can review or continue in WorkHunt.
+- Tools are named by their bare names (list_applications, add_application, ...). Depending on the client they carry a prefix such as mcp__plugin_workhunt_workhunt__ or a connector prefix; any workhunt tool with the matching bare name is the right one. If no workhunt tools are available at all, tell the user to connect workhunt (in Claude Code, run /mcp and sign in to "workhunt") and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
+- Never delete anything (there are no delete tools). Deleting and editing resume content happen in the workhunt app.
+- A workhunt tool error is written for the user (e.g. "Set a baseline resume first ...", a daily limit, "needs a workhunt pass"). Relay it in plain words, include any link it contains, and do not retry the call.
+- End with the workhunt link the last relevant tool returned (tailorUrl, editUrl, openUrl or trackerUrl) so the user can review or continue in workhunt.
 - Dates go to tools as ISO 8601 (YYYY-MM-DD).
 - Never move an application backwards (for example offer to applied) unless the user says so explicitly.
