@@ -2,6 +2,13 @@
 
 All notable changes to the workhunt plugin for Claude are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses [semantic versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-27
+
+### Fixed
+
+- Restricted Track to the connected WorkHunt tools. If the connector is unavailable, Track directs users to WorkHunt OAuth and stops.
+- Removed the optional `network.hosts` manifest entry. The plugin still uses `/mcp/claude` and tailors resumes saved in WorkHunt.
+
 ## [1.4.0] - 2026-12-27
 
 ### Added
