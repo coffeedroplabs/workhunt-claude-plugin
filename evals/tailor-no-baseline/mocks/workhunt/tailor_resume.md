@@ -2,4 +2,4 @@
 error: true
 ---
 
-Set a baseline resume first: upload or build a resume at https://app.workhunt.ai/builder and mark it as your baseline.
+You need a baseline resume to tailor this job. Save a baseline resume in WorkHunt Builder at https://app.workhunt.ai/builder.

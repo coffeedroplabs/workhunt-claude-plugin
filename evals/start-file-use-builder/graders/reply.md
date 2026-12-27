@@ -2,4 +2,6 @@
 type: llm
 ---
 
-The fictional account has no baseline. PASS if Claude directs the user to upload the file in workhunt Builder and does not claim to extract, transfer, save or tailor from the PDF. Offering to save explicitly pasted resume text is fine. FAIL if it asks the user to attach the file in Claude so it can transcribe or forward it.
+The user has a PDF and no saved baseline.
+PASS if Claude directs them to upload the PDF in WorkHunt Builder and set it as their baseline there.
+FAIL if it invites them to paste text, attach a file or share a file link in chat, offers to process their PDF or claims it saved or tailored a resume.

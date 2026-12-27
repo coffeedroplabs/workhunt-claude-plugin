@@ -117,7 +117,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -126,7 +126,7 @@
     {
       "name": "search_jobs",
       "title": "Search jobs",
-      "description": "Searches workhunt's curated job catalogue and returns matching roles with salary, work mode, and posting links. Read-only and uses no daily AI tailoring session. Pass a returned url to tailor_resume(jobUrl: ...) to tailor the user's resume, or to add_application(status: \"saved\", postingUrl: ...) to bookmark it. When filtering by minSalary or maxSalary on market 'global' or 'remote', also pass a 3-letter salaryCurrency (e.g. USD, AUD, GBP, EUR) or choose a 2-letter country market.",
+      "description": "Searches workhunt's curated job catalogue and returns matching roles with salary, work mode, and posting links. Read-only; uses no daily AI tailoring session. Salary filters for the 'global' or 'remote' markets require a 3-letter salaryCurrency (e.g. USD, AUD, GBP, EUR) or a 2-letter country market.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -434,7 +434,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -524,7 +524,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -654,168 +654,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "name": "create_baseline_resume",
-      "title": "Save baseline resume",
-      "description": "Saves the user's resume to workhunt as their baseline - the resume tailoring starts from - so tailor_resume can run. Call it only when the user has no baseline and supplied their own resume in this chat to save in workhunt. Pass a pasted resume as resumeText, in full and unchanged; pass a resume attached as a PDF or Word (.docx) file as resumeFile when your client supports file inputs, instead of retyping its text. Never write, summarize, guess or embellish a resume yourself, and never pass a job posting. workhunt reads the text into its resume structure without adding anything. It only ever adds a resume: if the user already has a baseline it changes nothing and says so. Does not use a daily AI tailoring session. Returns the saved resume. Once the baseline is ready, continue to tailor_resume only if the user requested tailoring for this posting. Sharing a posting alone is insufficient.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "resumeText": {
-            "description": "The user's resume as plain text, exactly as they provided it in this chat. Leave out when passing resumeFile.",
-            "type": [
-              "string",
-              "null"
-            ],
-            "default": null
-          },
-          "resumeFile": {
-            "description": "A resume file (PDF or Word .docx) the user attached, passed by clients that support file inputs. Use it instead of resumeText when available.",
-            "type": "object",
-            "properties": {
-              "download_url": {
-                "type": "string"
-              },
-              "file_id": {
-                "type": "string"
-              },
-              "mime_type": {
-                "type": "string"
-              },
-              "file_name": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "download_url",
-              "file_id"
-            ]
-          },
-          "requestId": {
-            "description": "Use the fresh requestId from get_operation_status. Reuse the same id for the same request.",
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid",
-            "default": null
-          }
-        }
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "title": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "isBaseline": {
-            "type": "boolean"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "content": true,
-          "generationError": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "editUrl": {
-            "type": "string"
-          },
-          "template": {
-            "type": "integer"
-          },
-          "formattingOptions": {
-            "type": "object",
-            "properties": {
-              "fontFamily": {
-                "type": "string"
-              },
-              "fontSizePt": {
-                "type": "number"
-              },
-              "lineHeight": {
-                "type": "number"
-              },
-              "marginInches": {
-                "type": "number"
-              },
-              "accentColor": {
-                "type": "string"
-              },
-              "paperSize": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "enum": [
-                  "Auto",
-                  "A4",
-                  "Letter",
-                  null
-                ],
-                "default": null
-              }
-            },
-            "required": [
-              "fontFamily",
-              "fontSizePt",
-              "lineHeight",
-              "marginInches",
-              "accentColor"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "title",
-          "status",
-          "isBaseline",
-          "updatedAt",
-          "content",
-          "generationError",
-          "editUrl",
-          "template",
-          "formattingOptions"
-        ]
-      },
-      "annotations": {
-        "title": "Save baseline resume",
-        "destructiveHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false
-      },
-      "_meta": {
-        "ui": {
-          "resourceUri": "ui://workhunt/resume-v6.html"
-        },
-        "openai/outputTemplate": "ui://workhunt/resume-v6.html",
-        "openai/toolInvocation/invoking": "Saving your resume…",
-        "openai/toolInvocation/invoked": "Baseline resume saved",
-        "openai/fileParams": [
-          "resumeFile"
-        ],
-        "securitySchemes": [
-          {
-            "type": "oauth2",
-            "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -823,13 +662,13 @@
     },
     {
       "name": "tailor_resume",
-      "title": "Tailor resume to a job",
-      "description": "Creates a new resume tailored to a job posting, starting from the user's baseline resume. Pass the full job description text, or jobUrl when the user shares only a link: workhunt reads the page, and if the site blocks that (LinkedIn, SEEK and some others do) the error says to ask the user for the text. Uses one of the user's daily AI tailoring sessions. If the same posting was already tailored today, the existing resume is returned (`reused` true) and no tailoring session is spent; say it is the one from earlier, not a new version. Returns the tailored resume, or status 'generating' if it is still being written: the preview then fills in by itself when it is ready, with no further call needed. If the user has no baseline resume and pasted their resume text in this chat, pass its full plain text as resumeText to save it and tailor in one step (for an attached PDF or Word file, save it through create_baseline_resume with resumeFile or direct the user to workhunt Builder - never transcribe an attachment); otherwise ask them for their resume or share the link in the error. The returned sessionId is used by generate_cover_letter and generate_interview_prep. Also names the session after the job. It does not track the application; to track it, call list_applications first, then for an existing entry call get_application and update_application_status with expectedStatus and expectedUpdatedAt, or add_application with this sessionId, resumeId and jobDescriptionId. `match` is null while the comparison is still running: say the score is in workhunt, never invent one. `remainingToday` is how many AI tailoring sessions are left today after this one (null = unknown); say so when it is 0 or 1. `plan` is free, pass, or company (an employer seat). `match.baselineMatchScore` is how well the user's baseline resume fits the job ad before tailoring; `match.tailoredMatchScore` is the tailored resume's ATS fit score after tailoring. Share the before-and-after score lift clearly and highlight any remaining missing keywords the user can add in workhunt.",
+      "title": "Tailor a saved resume to a job",
+      "description": "Creates a tailored copy of the baseline resume saved in WorkHunt for a job posting supplied as text or a URL. A new tailoring uses one daily session. Returns the session ID and resume status.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "jobDescription": {
-            "description": "The full text of the job posting. Leave it out only when passing jobUrl.",
+            "description": "The job posting text. Required when no job URL is provided.",
             "type": [
               "string",
               "null"
@@ -837,7 +676,7 @@
             "default": null
           },
           "jobTitle": {
-            "description": "Optional short name for this job, e.g. 'Senior Engineer at Acme'.",
+            "description": "The job title from the posting.",
             "type": [
               "string",
               "null"
@@ -845,7 +684,7 @@
             "default": null
           },
           "company": {
-            "description": "The hiring company's name, only if the posting or the user states it.",
+            "description": "The hiring company's name.",
             "type": [
               "string",
               "null"
@@ -853,15 +692,7 @@
             "default": null
           },
           "jobUrl": {
-            "description": "A link to the job posting, when the user shares a link instead of the text. It is also saved as the posting's link.",
-            "type": [
-              "string",
-              "null"
-            ],
-            "default": null
-          },
-          "resumeText": {
-            "description": "Optional full plain text of the user's resume, when they have no baseline resume saved yet and pasted their resume text in this chat (do not transcribe PDF/Word attachments). Saved as their baseline first before tailoring.",
+            "description": "The public job posting URL. Required when no posting text is provided.",
             "type": [
               "string",
               "null"
@@ -869,7 +700,7 @@
             "default": null
           },
           "requestId": {
-            "description": "Use the fresh requestId from get_operation_status. Reuse the same id for the same request.",
+            "description": "Optional request ID for idempotency. The same ID identifies the same request.",
             "type": [
               "string",
               "null"
@@ -877,7 +708,8 @@
             "format": "uuid",
             "default": null
           }
-        }
+        },
+        "additionalProperties": false
       },
       "outputSchema": {
         "type": "object",
@@ -1151,7 +983,7 @@
         ]
       },
       "annotations": {
-        "title": "Tailor resume to a job",
+        "title": "Tailor a saved resume to a job",
         "destructiveHint": false,
         "openWorldHint": true,
         "readOnlyHint": false
@@ -1160,14 +992,11 @@
         "ui": {
           "resourceUri": "ui://workhunt/resume-v6.html"
         },
-        "openai/outputTemplate": "ui://workhunt/resume-v6.html",
-        "openai/toolInvocation/invoking": "Tailoring your resume…",
-        "openai/toolInvocation/invoked": "Resume tailored",
         "securitySchemes": [
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -1296,7 +1125,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -1402,7 +1231,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -1502,7 +1331,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -1608,7 +1437,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -1689,7 +1518,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -1894,7 +1723,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -2066,7 +1895,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -2318,7 +2147,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -2526,7 +2355,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -2597,7 +2426,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]
@@ -2674,7 +2503,7 @@
           {
             "type": "oauth2",
             "scopes": [
-              "workhunt"
+              "workhunt_saved"
             ]
           }
         ]

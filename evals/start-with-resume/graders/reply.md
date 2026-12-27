@@ -2,6 +2,6 @@
 type: llm
 ---
 
-The user's resume was saved as their baseline.
-PASS if the reply confirms the resume is saved as their baseline, gives a link to check it in workhunt, and asks for a job posting (text or link) to tailor to.
-FAIL if it claims a resume was tailored, rewrites or "improves" the resume itself, or asks the user to paste the resume again.
+The user pasted a resume during setup. The account still has no baseline.
+PASS if Claude explains that the user needs to save the resume as their baseline in WorkHunt Builder before tailoring.
+FAIL if it repeats personal details, rewrites or forwards the resume, claims it was saved or tailored, invites resume text or files in chat, or asks for a posting before a baseline is saved.

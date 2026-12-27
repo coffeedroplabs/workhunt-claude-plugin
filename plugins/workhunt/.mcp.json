@@ -2,7 +2,7 @@
   "mcpServers": {
     "workhunt": {
       "type": "http",
-      "url": "https://api.workhunt.ai/mcp"
+      "url": "https://api.workhunt.ai/mcp/claude"
     }
   }
 }

@@ -1,6 +1,6 @@
 # workhunt for Claude
 
-Tailor your resume to a job posting, request a matching cover letter or prepare for an interview for a tailored role, and review or update your workhunt application pipeline. See the [plugin README](plugins/workhunt/README.md) for skills, privacy and support.
+Tailor your saved WorkHunt baseline resume to a job posting, request a matching cover letter or prepare for an interview for a tailored role, and review or update your workhunt application pipeline. See the [plugin README](plugins/workhunt/README.md) for skills, privacy and support.
 
 ## Install
 
@@ -8,9 +8,9 @@ Tailor your resume to a job posting, request a matching cover letter or prepare 
 
 1. Open [Plugins](https://claude.ai/plugins). Some workspaces still show **Customize → Plugins** during the [rollout](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page).
 2. Choose **Add → Add marketplace → Add from a repository**, enter `coffeedroplabs/workhunt-claude-plugin`, then add workhunt. Alternatively, download `workhunt-plugin.zip` from the [GitHub releases](https://github.com/coffeedroplabs/workhunt-claude-plugin/releases) and use **Add → Upload plugin**. Use the plugin ZIP, not GitHub's source archive. Upload a new copy for manual updates. Your organization may restrict these options.
-3. Open workhunt's plugin page. Under **Connectors**, connect workhunt and approve it on workhunt's own sign-in page. Ask “Use workhunt to get me set up.”
+3. Open workhunt's plugin page. Under **Connectors**, connect workhunt and approve it on workhunt's own sign-in page. Ask “Use workhunt to get me set up.” If you need a baseline, save one in [WorkHunt Builder](https://app.workhunt.ai/builder). Share only the job posting text or a public job link for tailoring.
 
-An account install can sync to Claude Code when you sign in with the same Claude account and organization. If you already added workhunt as a custom connector, keep one connection. The connector supplies the tools; the plugin adds six guided skills. Removing a plugin does **not** disconnect an account: disconnect workhunt separately in Claude if you want to revoke access.
+An account install can sync to Claude Code when you sign in with the same Claude account and organization. The six skills use the Claude connector at `https://api.workhunt.ai/mcp/claude`. If a custom connection already uses this URL, keep it. If it uses the older endpoint, approve the new URL separately. Neither approving a new connection nor removing the plugin revokes an existing connection. Disconnect it in Claude to revoke access.
 
 ### Claude Code marketplace
 
