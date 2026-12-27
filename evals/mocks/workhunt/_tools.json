@@ -1,6 +1,446 @@
 {
   "tools": [
     {
+      "name": "get_operation_status",
+      "title": "Check a workhunt generation",
+      "description": "Check a previous generation without charging or starting anything. Omit requestId to get a fresh id for an action the user requested. Pending or unknown means check again, never restart automatically. A tracker stage is not proof of submission.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "description": "The exact requestId from the original operation.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string"
+          },
+          "operation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "sessionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "resumeId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "coverLetterId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "applicationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "usageUnit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "usageCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "updatedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "default": null
+          },
+          "refusedBeforeGeneration": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "requestId",
+          "state"
+        ]
+      },
+      "annotations": {
+        "title": "Check a workhunt generation",
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "search_jobs",
+      "title": "Search jobs",
+      "description": "Searches workhunt's curated job catalogue and returns matching roles with salary, work mode, and posting links. Read-only and uses no daily AI tailoring session. Pass a returned url to tailor_resume(jobUrl: ...) to tailor the user's resume, or to add_application(status: \"saved\", postingUrl: ...) to bookmark it. When filtering by minSalary or maxSalary on market 'global' or 'remote', also pass a 3-letter salaryCurrency (e.g. USD, AUD, GBP, EUR) or choose a 2-letter country market.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "description": "Market to search: 'global' (default), 'remote', or a 2-letter ISO country code such as 'au', 'us', 'gb', 'ca', 'nz'.",
+            "type": "string",
+            "default": "global"
+          },
+          "query": {
+            "description": "Optional role title or keyword query, 2 to 100 characters (at most 12 words).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "location": {
+            "description": "Optional city, state, or region name, e.g. 'Sydney' or 'San Francisco'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "workMode": {
+            "description": "Optional work mode filter: onsite, hybrid, remote.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "employmentType": {
+            "description": "Optional employment type filter: full_time, part_time, contract, casual, temporary, internship.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "category": {
+            "description": "Optional category filter, e.g. engineering, data, product, design, sales, marketing, finance, operations.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "hasSalary": {
+            "description": "When true, returns only jobs with a published salary.",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "default": null
+          },
+          "minSalary": {
+            "description": "Optional minimum annual salary amount (positive number).",
+            "type": [
+              "number",
+              "null"
+            ],
+            "default": null
+          },
+          "maxSalary": {
+            "description": "Optional maximum annual salary amount (positive number, >= minSalary).",
+            "type": [
+              "number",
+              "null"
+            ],
+            "default": null
+          },
+          "salaryCurrency": {
+            "description": "3-letter ISO currency code for salary filters (e.g. USD, AUD, GBP, EUR). Required with minSalary/maxSalary on 'global' or 'remote' markets.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "postedWithinDays": {
+            "description": "Optional recency filter in days, from 1 to 90.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          },
+          "company": {
+            "description": "Optional company name filter.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "sort": {
+            "description": "Optional sort order: newest, relevance, salary, salary_asc, oldest, company, title, distance, fit. Defaults to 'newest'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "cursor": {
+            "description": "Optional pagination cursor returned as nextCursor from a previous page.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "market": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string"
+          },
+          "totalReturned": {
+            "type": "integer"
+          },
+          "isFreeLimitApplied": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "findJobsUrl": {
+            "type": "string"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "workMode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "employmentType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "category": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "salaryMin": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "salaryMax": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "postedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "firstSeenAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "distanceKm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "fitScore": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "listingKey": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sourceName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "company",
+                "location",
+                "workMode",
+                "employmentType",
+                "category",
+                "salaryMin",
+                "salaryMax",
+                "currency",
+                "postedAt",
+                "firstSeenAt",
+                "distanceKm",
+                "fitScore",
+                "snippet",
+                "url",
+                "listingKey",
+                "sourceName"
+              ]
+            }
+          }
+        },
+        "required": [
+          "status",
+          "market",
+          "query",
+          "sort",
+          "totalReturned",
+          "isFreeLimitApplied",
+          "nextCursor",
+          "asOf",
+          "findJobsUrl",
+          "jobs"
+        ]
+      },
+      "annotations": {
+        "title": "Search jobs",
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://workhunt/jobs-v1.html",
+          "visibility": [
+            "model",
+            "app"
+          ]
+        },
+        "openai/outputTemplate": "ui://workhunt/jobs-v1.html",
+        "openai/widgetAccessible": true,
+        "openai/toolInvocation/invoking": "Searching workhunt jobs...",
+        "openai/toolInvocation/invoked": "Jobs found",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "name": "list_resumes",
       "title": "List resumes",
       "description": "Lists the user's workhunt resumes, newest first. The baseline resume is the one tailoring starts from.",
@@ -78,6 +518,16 @@
         "destructiveHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
@@ -192,16 +642,28 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/resume-v4.html"
+          "resourceUri": "ui://workhunt/resume-v6.html",
+          "visibility": [
+            "model",
+            "app"
+          ]
         },
-        "openai/outputTemplate": "ui://workhunt/resume-v4.html",
-        "openai/widgetAccessible": true
+        "openai/outputTemplate": "ui://workhunt/resume-v6.html",
+        "openai/widgetAccessible": true,
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
       "name": "create_baseline_resume",
       "title": "Save baseline resume",
-      "description": "Saves the user's resume to workhunt as their baseline - the resume tailoring starts from - so tailor_resume can run. Call it when the user has no baseline resume and has pasted, typed, or attached their own resume in this chat. Pass a pasted resume as resumeText, in full and unchanged; pass a resume attached as a PDF or Word (.docx) file as resumeFile when your client supports file inputs, instead of retyping its text. Never write, summarize, guess or embellish a resume yourself, and never pass a job posting. workhunt reads the text into its resume structure without adding anything. It only ever adds a resume: if the user already has a baseline it changes nothing and says so. Does not use a daily AI tailoring session. Returns the saved resume; if the user already shared a job posting, proceed straight to tailor_resume.",
+      "description": "Saves the user's resume to workhunt as their baseline - the resume tailoring starts from - so tailor_resume can run. Call it only when the user has no baseline and supplied their own resume in this chat to save in workhunt. Pass a pasted resume as resumeText, in full and unchanged; pass a resume attached as a PDF or Word (.docx) file as resumeFile when your client supports file inputs, instead of retyping its text. Never write, summarize, guess or embellish a resume yourself, and never pass a job posting. workhunt reads the text into its resume structure without adding anything. It only ever adds a resume: if the user already has a baseline it changes nothing and says so. Does not use a daily AI tailoring session. Returns the saved resume. Once the baseline is ready, continue to tailor_resume only if the user requested tailoring for this posting. Sharing a posting alone is insufficient.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -234,6 +696,15 @@
               "download_url",
               "file_id"
             ]
+          },
+          "requestId": {
+            "description": "Use the fresh requestId from get_operation_status. Reuse the same id for the same request.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
           }
         }
       },
@@ -332,20 +803,28 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/resume-v4.html"
+          "resourceUri": "ui://workhunt/resume-v6.html"
         },
-        "openai/outputTemplate": "ui://workhunt/resume-v4.html",
-        "openai/toolInvocation/invoking": "Saving your resume\u2026",
+        "openai/outputTemplate": "ui://workhunt/resume-v6.html",
+        "openai/toolInvocation/invoking": "Saving your resume…",
         "openai/toolInvocation/invoked": "Baseline resume saved",
         "openai/fileParams": [
           "resumeFile"
+        ],
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
         ]
       }
     },
     {
       "name": "tailor_resume",
       "title": "Tailor resume to a job",
-      "description": "Creates a new resume tailored to a job posting, starting from the user's baseline resume. Pass the full job description text, or jobUrl when the user shares only a link: workhunt reads the page, and if the site blocks that (LinkedIn, SEEK and some others do) the error says to ask the user for the text. Uses one of the user's daily AI tailoring sessions. If the same posting was already tailored today, the existing resume is returned (`reused` true) and no tailoring session is spent; say it is the one from earlier, not a new version. Returns the tailored resume, or status 'generating' if it is still being written: the preview then fills in by itself when it is ready, with no further call needed. If the user has no baseline resume and shared their resume (pasted or attached) in this chat, pass its full plain text as resumeText to save it and tailor in one step; otherwise ask them for their resume or share the link in the error. The returned sessionId is used by generate_cover_letter and generate_interview_prep. Also names the session after the job. It does not track the application; to track it, call list_applications first and update a matching entry (a saved one moves to tailored) or add_application with this sessionId. `match` is null while the comparison is still running: say the score is in workhunt, never invent one. `remainingToday` is how many AI tailoring sessions are left today after this one (null = unknown); say so when it is 0 or 1. `plan` is free, pass or company (an employer seat). When `match.match` is set, it is the share of the job's requirements the user's resume has evidence for, must-haves counting double; a must-have with no evidence holds it at 59 or below (`match.mustHaveCapped`). Tailoring never moves it, only adding real experience to the resume does, so never call it the tailored resume's improvement. `match.shownCount` of `match.shownTotal` is how many of those evidenced requirements this tailored copy shows. `match.missingMustHaves` are must-haves the resume has no evidence for: never claim them; ask the user whether they have that experience. `match.questions` are up to 5 yes or no questions, must-haves first, whose yes would add missing evidence: ask them as written, and never claim a requirement before the user says yes. When `match.match` is absent: `match.baselineMatchScore` is how well the user's baseline resume (before tailoring) fits the job; never present it as the tailored resume's score. `match.tailoredMatchScore` is scored the same way, and the two differ by up to 5 points from scoring noise alone: call a change that small about the same, not a rise or a drop.",
+      "description": "Creates a new resume tailored to a job posting, starting from the user's baseline resume. Pass the full job description text, or jobUrl when the user shares only a link: workhunt reads the page, and if the site blocks that (LinkedIn, SEEK and some others do) the error says to ask the user for the text. Uses one of the user's daily AI tailoring sessions. If the same posting was already tailored today, the existing resume is returned (`reused` true) and no tailoring session is spent; say it is the one from earlier, not a new version. Returns the tailored resume, or status 'generating' if it is still being written: the preview then fills in by itself when it is ready, with no further call needed. If the user has no baseline resume and pasted their resume text in this chat, pass its full plain text as resumeText to save it and tailor in one step (for an attached PDF or Word file, save it through create_baseline_resume with resumeFile or direct the user to workhunt Builder - never transcribe an attachment); otherwise ask them for their resume or share the link in the error. The returned sessionId is used by generate_cover_letter and generate_interview_prep. Also names the session after the job. It does not track the application; to track it, call list_applications first, then for an existing entry call get_application and update_application_status with expectedStatus and expectedUpdatedAt, or add_application with this sessionId, resumeId and jobDescriptionId. `match` is null while the comparison is still running: say the score is in workhunt, never invent one. `remainingToday` is how many AI tailoring sessions are left today after this one (null = unknown); say so when it is 0 or 1. `plan` is free, pass, or company (an employer seat). `match.baselineMatchScore` is how well the user's baseline resume fits the job ad before tailoring; `match.tailoredMatchScore` is the tailored resume's ATS fit score after tailoring. Share the before-and-after score lift clearly and highlight any remaining missing keywords the user can add in workhunt.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -382,11 +861,20 @@
             "default": null
           },
           "resumeText": {
-            "description": "Optional full plain text of the user's resume, when they have no baseline resume saved yet and shared their resume (pasted or attached) in this chat. Saved as their baseline first before tailoring.",
+            "description": "Optional full plain text of the user's resume, when they have no baseline resume saved yet and pasted their resume text in this chat (do not transcribe PDF/Word attachments). Saved as their baseline first before tailoring.",
             "type": [
               "string",
               "null"
             ],
+            "default": null
+          },
+          "requestId": {
+            "description": "Use the fresh requestId from get_operation_status. Reuse the same id for the same request.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
             "default": null
           }
         }
@@ -646,6 +1134,14 @@
           "reused": {
             "type": "boolean",
             "default": false
+          },
+          "jobDescriptionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
           }
         },
         "required": [
@@ -662,11 +1158,19 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/resume-v4.html"
+          "resourceUri": "ui://workhunt/resume-v6.html"
         },
-        "openai/outputTemplate": "ui://workhunt/resume-v4.html",
-        "openai/toolInvocation/invoking": "Tailoring your resume\u2026",
-        "openai/toolInvocation/invoked": "Resume tailored"
+        "openai/outputTemplate": "ui://workhunt/resume-v6.html",
+        "openai/toolInvocation/invoking": "Tailoring your resume…",
+        "openai/toolInvocation/invoked": "Resume tailored",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
@@ -740,6 +1244,14 @@
                 },
                 "openUrl": {
                   "type": "string"
+                },
+                "jobDescriptionId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "default": null
                 }
               },
               "required": [
@@ -778,6 +1290,16 @@
         "destructiveHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
@@ -791,6 +1313,15 @@
             "description": "The sessionId from tailor_resume or list_tailoring_sessions.",
             "type": "string",
             "format": "uuid"
+          },
+          "requestId": {
+            "description": "Use the fresh requestId from get_operation_status. Reuse the same id for the same request.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
           }
         },
         "required": [
@@ -827,6 +1358,22 @@
           },
           "openUrl": {
             "type": "string"
+          },
+          "tailoredResumeId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "jobDescriptionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
           }
         },
         "required": [
@@ -846,11 +1393,19 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/cover-letter-v1.html"
+          "resourceUri": "ui://workhunt/cover-letter-v3.html"
         },
-        "openai/outputTemplate": "ui://workhunt/cover-letter-v1.html",
-        "openai/toolInvocation/invoking": "Writing your cover letter\u2026",
-        "openai/toolInvocation/invoked": "Cover letter written"
+        "openai/outputTemplate": "ui://workhunt/cover-letter-v3.html",
+        "openai/toolInvocation/invoking": "Writing your cover letter…",
+        "openai/toolInvocation/invoked": "Cover letter written",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
@@ -900,6 +1455,22 @@
           },
           "openUrl": {
             "type": "string"
+          },
+          "tailoredResumeId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "jobDescriptionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
           }
         },
         "required": [
@@ -919,16 +1490,28 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/cover-letter-v1.html"
+          "resourceUri": "ui://workhunt/cover-letter-v3.html",
+          "visibility": [
+            "model",
+            "app"
+          ]
         },
-        "openai/outputTemplate": "ui://workhunt/cover-letter-v1.html",
-        "openai/widgetAccessible": true
+        "openai/outputTemplate": "ui://workhunt/cover-letter-v3.html",
+        "openai/widgetAccessible": true,
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
       "name": "generate_interview_prep",
       "title": "Generate interview prep",
-      "description": "Generates missing interview preparation for a tailored job. The free plan returns a three-question preview and a voice mock link, subject to daily limits; a pass can generate requested sections. Pending lists unfinished sections.",
+      "description": "Generates interview preparation for a job tailored with tailor_resume. On the free plan this returns a 3-question preview and a link to the user's free voice mock interview; with eligible paid or employer access it generates likely interview questions, a company brief and recruiter-screen scripts by default. Only missing sections are generated; sections that already exist are returned as they are (the user can regenerate them in workhunt). If pending is non-empty, request a fresh requestId from get_operation_status and call again with sections set to pending to generate the rest. In a new chat, find the sessionId with list_tailoring_sessions.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -949,6 +1532,15 @@
                 "null"
               ]
             },
+            "default": null
+          },
+          "requestId": {
+            "description": "Use the fresh requestId from get_operation_status. Reuse the same id for the same request.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
             "default": null
           }
         },
@@ -973,10 +1565,12 @@
             "type": "string"
           },
           "isPreview": {
-            "type": "boolean"
+            "type": "boolean",
+            "default": false
           },
           "lockedQuestionCount": {
-            "type": "integer"
+            "type": "integer",
+            "default": 0
           },
           "pending": {
             "type": "array",
@@ -1005,17 +1599,25 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/interview-prep-v1.html"
+          "resourceUri": "ui://workhunt/interview-prep-v2.html"
         },
-        "openai/outputTemplate": "ui://workhunt/interview-prep-v1.html",
-        "openai/toolInvocation/invoking": "Preparing interview material\u2026",
-        "openai/toolInvocation/invoked": "Interview prep ready"
+        "openai/outputTemplate": "ui://workhunt/interview-prep-v2.html",
+        "openai/toolInvocation/invoking": "Preparing interview material…",
+        "openai/toolInvocation/invoked": "Interview prep ready",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
       "name": "get_interview_prep",
       "title": "Get interview prep",
-      "description": "Reads saved interview prep for one tailoring session without generating it. A free account may return a three-question preview with a voice mock link; a pass can return full prep.",
+      "description": "Gets the interview preparation already generated for a tailoring session (returns a 3-question preview on the free plan, or the full prep with eligible paid or employer access). In a new chat, find the sessionId with list_tailoring_sessions.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1046,10 +1648,12 @@
             "type": "string"
           },
           "isPreview": {
-            "type": "boolean"
+            "type": "boolean",
+            "default": false
           },
           "lockedQuestionCount": {
-            "type": "integer"
+            "type": "integer",
+            "default": 0
           },
           "pending": {
             "type": "array",
@@ -1078,9 +1682,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/interview-prep-v1.html"
+          "resourceUri": "ui://workhunt/interview-prep-v2.html"
         },
-        "openai/outputTemplate": "ui://workhunt/interview-prep-v1.html"
+        "openai/outputTemplate": "ui://workhunt/interview-prep-v2.html",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
@@ -1102,6 +1714,11 @@
             "description": "Page number, starting at 1.",
             "type": "integer",
             "default": 1
+          },
+          "includeArchived": {
+            "description": "Include archived applications. Optional; defaults to false.",
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -1216,6 +1833,18 @@
                     "null"
                   ],
                   "default": null
+                },
+                "jobDescriptionId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "default": null
+                },
+                "archived": {
+                  "type": "boolean",
+                  "default": false
                 }
               },
               "required": [
@@ -1258,9 +1887,17 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/applications-v4.html"
+          "resourceUri": "ui://workhunt/applications-v5.html"
         },
-        "openai/outputTemplate": "ui://workhunt/applications-v4.html"
+        "openai/outputTemplate": "ui://workhunt/applications-v5.html",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
@@ -1386,6 +2023,18 @@
               "null"
             ],
             "default": null
+          },
+          "jobDescriptionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "archived": {
+            "type": "boolean",
+            "default": false
           }
         },
         "required": [
@@ -1410,15 +2059,23 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/applications-v4.html"
+          "resourceUri": "ui://workhunt/applications-v5.html"
         },
-        "openai/outputTemplate": "ui://workhunt/applications-v4.html"
+        "openai/outputTemplate": "ui://workhunt/applications-v5.html",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
       "name": "add_application",
       "title": "Track a job application",
-      "description": "Adds a job application to the user's workhunt tracker. Pass sessionId/resumeId from tailor_resume to link the tailored resume, and postingUrl when the user shared the job's link. A session already tracked returns its existing application unchanged.",
+      "description": "Check all pages of list_applications first. Ask if the match or stage is unclear. For a new role, supply an explicit status, the sessionId/resumeId from tailor_resume and the postingUrl if shared. A tracked session returns its existing entry unchanged. Show the returned trackerUrl. A saved draft is not a submission.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1431,9 +2088,8 @@
             "type": "string"
           },
           "status": {
-            "description": "Status: saved, tailored, applied, screening, interview, offer, rejected, withdrawn, ghosted. Defaults to applied.",
-            "type": "string",
-            "default": "applied"
+            "description": "Required stage: saved, tailored, applied, screening, interview, offer, rejected, withdrawn, ghosted. Use applied only after the user reports applying.",
+            "type": "string"
           },
           "appliedDate": {
             "description": "Date applied, ISO 8601 (YYYY-MM-DD). Optional.",
@@ -1494,184 +2150,20 @@
               "null"
             ],
             "default": null
-          }
-        },
-        "required": [
-          "company",
-          "role"
-        ]
-      },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
           },
-          "company": {
-            "type": "string"
-          },
-          "role": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "appliedDate": {
+          "jobDescriptionId": {
+            "description": "jobDescriptionId from tailor_resume. Optional.",
             "type": [
               "string",
               "null"
             ],
-            "format": "date-time"
-          },
-          "nextDate": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "sessionId": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid"
-          },
-          "resumeId": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid"
-          },
-          "trackerUrl": {
-            "type": "string"
-          },
-          "timelineNotes": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                "note": {
-                  "type": "string"
-                },
-                "createdAt": {
-                  "type": "string",
-                  "format": "date-time"
-                }
-              },
-              "required": [
-                "id",
-                "note",
-                "createdAt"
-              ]
-            },
-            "default": null
-          },
-          "nextTime": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "time",
-            "default": null
-          },
-          "nextStep": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "default": null
-          },
-          "postingUrl": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "format": "uuid",
             "default": null
           }
         },
         "required": [
-          "id",
           "company",
           "role",
-          "status",
-          "appliedDate",
-          "nextDate",
-          "notes",
-          "updatedAt",
-          "sessionId",
-          "resumeId",
-          "trackerUrl"
-        ]
-      },
-      "annotations": {
-        "title": "Track a job application",
-        "destructiveHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false
-      },
-      "_meta": {
-        "ui": {
-          "resourceUri": "ui://workhunt/applications-v4.html"
-        },
-        "openai/outputTemplate": "ui://workhunt/applications-v4.html"
-      }
-    },
-    {
-      "name": "update_application_status",
-      "title": "Update application status",
-      "description": "Moves a tracked application to a new status, e.g. from applied to interview, and can set its next step date at the same time.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "applicationId": {
-            "description": "The application id, from list_applications.",
-            "type": "string",
-            "format": "uuid"
-          },
-          "status": {
-            "description": "New status: saved, tailored, applied, screening, interview, offer, rejected, withdrawn, ghosted. Pass the current status to change only the date.",
-            "type": "string"
-          },
-          "nextDate": {
-            "description": "Next step date, e.g. an interview, ISO 8601. Optional; omitted keeps the current one.",
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time",
-            "default": null
-          },
-          "nextTime": {
-            "description": "Time of the next step on the user's own clock, 24-hour HH:mm (e.g. 14:30). Optional; needs nextDate in the same call.",
-            "type": [
-              "string",
-              "null"
-            ],
-            "default": null
-          }
-        },
-        "required": [
-          "applicationId",
           "status"
         ]
       },
@@ -1781,6 +2273,225 @@
               "null"
             ],
             "default": null
+          },
+          "jobDescriptionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "archived": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "id",
+          "company",
+          "role",
+          "status",
+          "appliedDate",
+          "nextDate",
+          "notes",
+          "updatedAt",
+          "sessionId",
+          "resumeId",
+          "trackerUrl"
+        ]
+      },
+      "annotations": {
+        "title": "Track a job application",
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://workhunt/applications-v5.html"
+        },
+        "openai/outputTemplate": "ui://workhunt/applications-v5.html",
+        "openai/toolInvocation/invoking": "Saving application...",
+        "openai/toolInvocation/invoked": "Application saved",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "update_application_status",
+      "title": "Update application status",
+      "description": "Moves a tracked application to a new status, e.g. from applied to interview, and can set its next step date at the same time. Read get_application first and pass its exact status and updatedAt. If the role has changed, ask the user before doing anything else. Never retry a conflict, create a duplicate, move backwards or reopen a closed application.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "applicationId": {
+            "description": "The application id, from list_applications.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "description": "New status: saved, tailored, applied, screening, interview, offer, rejected, withdrawn, ghosted. Pass the current status to change only the date.",
+            "type": "string"
+          },
+          "expectedStatus": {
+            "description": "Required. Copy the current status from a fresh get_application result.",
+            "type": "string"
+          },
+          "expectedUpdatedAt": {
+            "description": "Required. Copy updatedAt from that same result without rounding.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "nextDate": {
+            "description": "Next step date, e.g. an interview, ISO 8601. Optional; omitted keeps the current one.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "default": null
+          },
+          "nextTime": {
+            "description": "Time of the next step on the user's own clock, 24-hour HH:mm (e.g. 14:30). Optional; needs nextDate in the same call.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "applicationId",
+          "status",
+          "expectedStatus",
+          "expectedUpdatedAt"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "company": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "appliedDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "nextDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sessionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "resumeId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "trackerUrl": {
+            "type": "string"
+          },
+          "timelineNotes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "note",
+                "createdAt"
+              ]
+            },
+            "default": null
+          },
+          "nextTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "time",
+            "default": null
+          },
+          "nextStep": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "postingUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "jobDescriptionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "default": null
+          },
+          "archived": {
+            "type": "boolean",
+            "default": false
           }
         },
         "required": [
@@ -1806,9 +2517,19 @@
       },
       "_meta": {
         "ui": {
-          "resourceUri": "ui://workhunt/applications-v4.html"
+          "resourceUri": "ui://workhunt/applications-v5.html"
         },
-        "openai/outputTemplate": "ui://workhunt/applications-v4.html"
+        "openai/outputTemplate": "ui://workhunt/applications-v5.html",
+        "openai/toolInvocation/invoking": "Updating application status...",
+        "openai/toolInvocation/invoked": "Application status updated",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
@@ -1868,12 +2589,24 @@
         "destructiveHint": false,
         "openWorldHint": false,
         "readOnlyHint": false
+      },
+      "_meta": {
+        "openai/toolInvocation/invoking": "Adding note...",
+        "openai/toolInvocation/invoked": "Note added",
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
+          }
+        ]
       }
     },
     {
       "name": "get_account_status",
       "title": "Check daily tailoring limit",
-      "description": "Gets today's tailoring allowance on the user's workhunt account: tailoringsLeftToday of dailyLimit, and when the count resets (resetsAt, midnight Sydney time). plan is 'free', 'pass' or 'company' (an employer seat); passEndsAt is null unless plan is 'pass'. Read-only and uses no AI tailoring session. Call it when the user asks about their limit or plan, and before tailoring several jobs.",
+      "description": "Gets today's tailoring allowance on the user's workhunt account: tailoringsLeftToday of dailyLimit, and when the count resets (resetsAt, midnight Sydney time). Use planTier for the current Free, Starter, Pro or Turbo tier and entitlementSource for a subscription, Lifetime, a legacy pass or employer seat. The legacy plan field is not an exact tier. Read-only and uses no AI tailoring session. Call it when the user asks about their limit or plan, and before tailoring several jobs.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1909,6 +2642,14 @@
           },
           "interviewPrepIncluded": {
             "type": "boolean"
+          },
+          "planTier": {
+            "type": "string",
+            "default": "free"
+          },
+          "entitlementSource": {
+            "type": "string",
+            "default": "free"
           }
         },
         "required": [
@@ -1927,66 +2668,16 @@
         "destructiveHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
-      }
-    },
-    {
-      "name": "get_operation_status",
-      "title": "Check AI operation status",
-      "description": "Reads the recorded status of an earlier workhunt AI request by its requestId without starting new work.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "requestId": {
-            "description": "The UUID requestId passed to an earlier tailoring, cover letter, or interview prep request.",
-            "type": "string",
-            "format": "uuid"
-          }
-        },
-        "required": [
-          "requestId"
-        ]
       },
-      "outputSchema": {
-        "type": "object",
-        "properties": {
-          "requestId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "operation": {
-            "type": "string"
-          },
-          "state": {
-            "type": "string"
-          },
-          "sessionId": {
-            "type": ["string", "null"]
-          },
-          "resumeId": {
-            "type": ["string", "null"]
-          },
-          "coverLetterId": {
-            "type": ["string", "null"]
-          },
-          "resultVersion": {
-            "type": ["integer", "null"]
-          },
-          "refusedBeforeGeneration": {
-            "type": "boolean"
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "workhunt"
+            ]
           }
-        },
-        "required": [
-          "requestId",
-          "operation",
-          "state",
-          "refusedBeforeGeneration"
         ]
-      },
-      "annotations": {
-        "title": "Check AI operation status",
-        "destructiveHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": true
       }
     }
   ]

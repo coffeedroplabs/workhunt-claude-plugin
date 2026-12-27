@@ -11,7 +11,13 @@
       "updatedAt": "2026-11-05T09:12:00+00:00",
       "sessionId": "5b0e3c1e-7a51-4f43-9d0c-2f1b8f6a9a01",
       "resumeId": "8c2d9e4f-1a3b-4c5d-8e7f-9a0b1c2d3e4f",
-      "trackerUrl": "https://app.workhunt.ai/applications"
+      "trackerUrl": "https://app.workhunt.ai/applications?selected=0a6f1d2e-3b4c-4d5e-8f60-718293a4b5c6",
+      "timelineNotes": null,
+      "nextTime": null,
+      "nextStep": null,
+      "postingUrl": null,
+      "jobDescriptionId": "4a5b6c7d-8e9f-4012-a3b4-c5d6e7f8091a",
+      "archived": false
     },
     {
       "id": "1b7e2f3a-4c5d-4e6f-9071-8293a4b5c6d7",
@@ -24,7 +30,13 @@
       "updatedAt": "2026-11-03T15:40:00+00:00",
       "sessionId": null,
       "resumeId": null,
-      "trackerUrl": "https://app.workhunt.ai/applications"
+      "trackerUrl": "https://app.workhunt.ai/applications?selected=1b7e2f3a-4c5d-4e6f-9071-8293a4b5c6d7",
+      "timelineNotes": null,
+      "nextTime": null,
+      "nextStep": null,
+      "postingUrl": null,
+      "jobDescriptionId": null,
+      "archived": false
     },
     {
       "id": "2c8f3a4b-5d6e-4f70-8182-93a4b5c6d7e8",
@@ -37,7 +49,13 @@
       "updatedAt": "2026-09-18T11:05:00+00:00",
       "sessionId": null,
       "resumeId": null,
-      "trackerUrl": "https://app.workhunt.ai/applications"
+      "trackerUrl": "https://app.workhunt.ai/applications?selected=2c8f3a4b-5d6e-4f70-8182-93a4b5c6d7e8",
+      "timelineNotes": null,
+      "nextTime": null,
+      "nextStep": null,
+      "postingUrl": null,
+      "jobDescriptionId": null,
+      "archived": false
     },
     {
       "id": "3d9a4b5c-6e7f-4081-9293-a4b5c6d7e8f9",
@@ -50,7 +68,13 @@
       "updatedAt": "2026-11-06T08:30:00+00:00",
       "sessionId": null,
       "resumeId": null,
-      "trackerUrl": "https://app.workhunt.ai/applications"
+      "trackerUrl": "https://app.workhunt.ai/applications?selected=3d9a4b5c-6e7f-4081-9293-a4b5c6d7e8f9",
+      "timelineNotes": null,
+      "nextTime": null,
+      "nextStep": null,
+      "postingUrl": null,
+      "jobDescriptionId": null,
+      "archived": false
     },
     {
       "id": "4e0b5c6d-7f80-4192-a3a4-b5c6d7e8f9a0",
@@ -63,7 +87,13 @@
       "updatedAt": "2026-10-01T10:00:00+00:00",
       "sessionId": null,
       "resumeId": null,
-      "trackerUrl": "https://app.workhunt.ai/applications"
+      "trackerUrl": "https://app.workhunt.ai/applications?selected=4e0b5c6d-7f80-4192-a3a4-b5c6d7e8f9a0",
+      "timelineNotes": null,
+      "nextTime": null,
+      "nextStep": null,
+      "postingUrl": null,
+      "jobDescriptionId": null,
+      "archived": false
     }
   ],
   "page": 1,

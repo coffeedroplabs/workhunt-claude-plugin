@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CLAUDE_CODE_VERSION: "2.1.322"
+  CLAUDE_CODE_VERSION: "2.1.348"
 
 jobs:
   validate:

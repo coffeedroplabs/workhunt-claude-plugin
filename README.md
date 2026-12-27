@@ -10,7 +10,7 @@ Tailor your resume to a job posting, request a matching cover letter or prepare 
 2. Choose **Add → Add marketplace → Add from a repository**, enter `coffeedroplabs/workhunt-claude-plugin`, then add workhunt. Alternatively, download `workhunt-plugin.zip` from the [GitHub releases](https://github.com/coffeedroplabs/workhunt-claude-plugin/releases) and use **Add → Upload plugin**. Use the plugin ZIP, not GitHub's source archive. Upload a new copy for manual updates. Your organization may restrict these options.
 3. Open workhunt's plugin page. Under **Connectors**, connect workhunt and approve it on workhunt's own sign-in page. Ask “Use workhunt to get me set up.”
 
-An account install can sync to Claude Code when you sign in with the same Claude account and organization. If you already added workhunt as a custom connector, keep one connection. The connector supplies the tools; the plugin adds five guided skills. Removing a plugin does **not** disconnect an account: disconnect workhunt separately in Claude if you want to revoke access.
+An account install can sync to Claude Code when you sign in with the same Claude account and organization. If you already added workhunt as a custom connector, keep one connection. The connector supplies the tools; the plugin adds six guided skills. Removing a plugin does **not** disconnect an account: disconnect workhunt separately in Claude if you want to revoke access.
 
 ### Claude Code marketplace
 

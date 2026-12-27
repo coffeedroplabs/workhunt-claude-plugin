@@ -1,6 +1,20 @@
 # Changelog
 
-All notable changes to the WorkHunt plugin for Claude are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses [semantic versioning](https://semver.org/).
+All notable changes to the workhunt plugin for Claude are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses [semantic versioning](https://semver.org/).
+
+## [1.4.0] - 2026-12-27
+
+### Added
+
+- `jobs` skill: searches workhunt's curated job catalogue via `search_jobs` with normalized market, location, work mode, salary currency and sort filters (including `distance` and `fit`), handling free-plan caps and missing baseline errors, with one-step handoff to `tailor_resume` or `add_application`.
+- `evals/jobs-search/` eval case and updated 17-tool eval fixtures synced 1:1 with the live workhunt MCP server.
+- Declared `network.hosts` (`api.workhunt.ai`) in `plugin.json`.
+
+### Changed
+
+- Updated `tailor`, `pipeline`, `prep`, `start` and `track` skills to mint UUIDv7 `requestId` values via `get_operation_status()` before generation calls, require `get_application` with `expectedStatus` and `expectedUpdatedAt` before `update_application_status`, pass `jobDescriptionId`, `postingUrl` and `nextTime`, and use current paid-plan wording (`Starter, Pro, Turbo, or Lifetime`).
+- Updated plugin README to list all 6 skills and all 17 MCP tools.
+- Bumped `CLAUDE_CODE_VERSION` in CI workflows to `2.1.348`.
 
 ## [1.3.2] - 2026-12-16
 
@@ -8,7 +22,7 @@ All notable changes to the WorkHunt plugin for Claude are recorded here. The for
 
 - Getting set up or asking for an opinion on a job no longer starts an AI tailoring session. Direct tailoring requests still continue without a second confirmation.
 - Opening existing interview prep shows saved sections without generating missing sections. Generating missing prep is a separate, explicit request for the same role.
-- Setup keeps explicitly pasted resume text and sends PDF or Word uploads to WorkHunt Builder, rather than reading or transcribing Claude attachments.
+- Setup keeps explicitly pasted resume text and sends PDF or Word uploads to workhunt Builder, rather than reading or transcribing Claude attachments.
 - Lookups and uncertain outcomes no longer prompt a second tailoring call. An application stage is not evidence that a specific file was sent.
 - Updated guidance for the new Plugins page, marketplace installs, manual ZIP updates and Anthropic's separate connector and bundle reviews.
 
@@ -34,10 +48,10 @@ All notable changes to the WorkHunt plugin for Claude are recorded here. The for
 
 ### Changed
 
-- `tailor` passes a job posting link to WorkHunt as `jobUrl`, and WorkHunt reads the page, instead of Claude fetching it with its web fetch tool. When a site blocks that (LinkedIn, SEEK), it asks for the posting text; the blocked attempt spends nothing.
-- `prep` names the one or two questions to focus on, instead of listing them, where the client shows WorkHunt's interview prep card.
-- The "connect WorkHunt" fallback, the homepage and the documentation link point to the setup guide at https://workhunt.ai/claude/.
-- The daily allowance is called "AI tailoring sessions", as in the WorkHunt app.
+- `tailor` passes a job posting link to workhunt as `jobUrl`, and workhunt reads the page, instead of Claude fetching it with its web fetch tool. When a site blocks that (LinkedIn, SEEK), it asks for the posting text; the blocked attempt spends nothing.
+- `prep` names the one or two questions to focus on, instead of listing them, where the client shows workhunt's interview prep card.
+- The "connect workhunt" fallback, the homepage and the documentation link point to the setup guide at https://workhunt.ai/claude/.
+- The daily allowance is called "AI tailoring sessions", as in the workhunt app.
 - The eval mocks hold the connector's current 15 tools, with two new cases for job links.
 
 ## [1.1.0] - 2026-11-13
@@ -51,5 +65,5 @@ All notable changes to the WorkHunt plugin for Claude are recorded here. The for
 ### Added
 
 - Skills: `tailor` (tailor a resume to a job posting, then offer a cover letter and tracking), `pipeline` (review the application pipeline and suggest moves), `prep` (interview prep and a mock interview) and `track` (log application updates from a plain-language message).
-- The WorkHunt connector, a remote MCP server at `https://api.workhunt.ai/mcp`, with OAuth sign-in.
-- An eval suite with mocked tools, so the skills can be tested without a WorkHunt account.
+- The workhunt connector, a remote MCP server at `https://api.workhunt.ai/mcp`, with OAuth sign-in.
+- An eval suite with mocked tools, so the skills can be tested without a workhunt account.

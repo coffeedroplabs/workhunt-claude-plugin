@@ -30,8 +30,10 @@ expect:
   "dayOfChecklist": null,
   "technicalChallenges": null,
   "resumeCoaching": null,
-  "openUrl": "https://app.workhunt.ai/tailor?session=5b0e3c1e-7a51-4f43-9d0c-2f1b8f6a9a01&tab=prep",
+  "openUrl": "https://app.workhunt.ai/prep/5b0e3c1e-7a51-4f43-9d0c-2f1b8f6a9a01",
   "pending": [
     "recruiter_scripts"
-  ]
+  ],
+  "isPreview": false,
+  "lockedQuestionCount": 0
 }

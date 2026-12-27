@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 env:
-  CLAUDE_CODE_VERSION: "2.1.322"
+  CLAUDE_CODE_VERSION: "2.1.348"
   EVAL_MODEL: ${{ vars.EVAL_MODEL || 'claude-sonnet-5-5' }}
   EVAL_JUDGE_MODEL: ${{ vars.EVAL_JUDGE_MODEL || 'claude-haiku-5-5' }}
 
