@@ -1,7 +1,7 @@
 {
   "name": "workhunt",
   "displayName": "workhunt",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Use workhunt in Claude to search curated jobs, tailor a resume to a job posting, prepare a matching cover letter, open or request interview prep for a tailored role, and review or update your application pipeline.",
   "author": {
     "name": "workhunt",
@@ -16,8 +16,5 @@
   "icon": "./assets/icon.png",
   "supportUrl": "https://workhunt.ai/contact/",
   "privacyPolicyUrl": "https://workhunt.ai/privacy/",
-  "termsOfServiceUrl": "https://workhunt.ai/terms/",
-  "network": {
-    "hosts": ["api.workhunt.ai"]
-  }
+  "termsOfServiceUrl": "https://workhunt.ai/terms/"
 }
