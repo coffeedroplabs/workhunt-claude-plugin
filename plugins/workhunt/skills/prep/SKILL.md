@@ -34,7 +34,7 @@ Proceed only for an explicit request to generate missing prep for this role. A c
 
 ## Rules
 
-- Tools are named by their bare names (get_interview_prep, generate_interview_prep, get_operation_status, get_account_status, list_applications, list_tailoring_sessions). Depending on the client they carry a prefix such as mcp__plugin_workhunt_workhunt__ or a connector prefix; any workhunt tool with the matching bare name is the right one. If no workhunt tools are available at all, tell the user to connect workhunt (in Claude Code, run /mcp and sign in to "workhunt") and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
+- Tools are named by their bare names (get_interview_prep, generate_interview_prep, get_operation_status, get_account_status, list_applications, list_tailoring_sessions). They may have a prefix such as mcp__plugin_workhunt_workhunt__. Use only the WorkHunt Claude connector, even if an older workhunt connection offers the same tools. If the Claude connector is unavailable, tell the user to connect workhunt (in Claude Code, run /mcp and sign in to "workhunt") and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
 - Never delete anything. There are no delete tools; deleting and editing resume content happen in the workhunt app.
 - Explain errors in plain words with any relevant workhunt link and do not retry the failed call. A definite “no saved prep” response can lead to the separate generation step only under the rules above.
 - End with the workhunt link the last relevant tool returned (`openUrl`, `tailorUrl`, `editUrl` or `trackerUrl`) so the user can review or continue in workhunt.

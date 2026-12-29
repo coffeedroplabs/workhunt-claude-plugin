@@ -58,7 +58,7 @@ Suggested moves:
 
 ## Rules
 
-- Tools are named by their bare names (`tailor_resume`, `list_applications`, and so on). Depending on the client they carry a prefix such as `mcp__plugin_workhunt_workhunt__` or a connector prefix; any workhunt tool with the matching bare name is the right one. If no workhunt tools are available at all, tell the user to connect workhunt (in Claude Code, run `/mcp` and sign in to "workhunt") and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
+- Tools are named by their bare names (`tailor_resume`, `list_applications`, and so on). They may have a prefix such as `mcp__plugin_workhunt_workhunt__`. Use only the WorkHunt Claude connector, even if an older workhunt connection offers the same tools. If the Claude connector is unavailable, tell the user to connect workhunt (in Claude Code, run `/mcp` and sign in to "workhunt") and give them the setup guide, https://workhunt.ai/claude/. Do not try to do the task another way.
 
 - Never delete anything (there are no delete tools). Deleting and editing resume content happen in the workhunt app.
 

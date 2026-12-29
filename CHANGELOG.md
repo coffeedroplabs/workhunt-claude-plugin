@@ -2,6 +2,12 @@
 
 All notable changes to the workhunt plugin for Claude are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses [semantic versioning](https://semver.org/).
 
+## [1.4.2] - 2026-12-29
+
+### Fixed
+
+- Prep and Pipeline use only the WorkHunt Claude connector, like the other skills, so an older connection to another account is never read or changed.
+
 ## [1.4.1] - 2026-12-27
 
 ### Fixed
